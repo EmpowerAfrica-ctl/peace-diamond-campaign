@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</helmet>
+<div style="position:relative;width:100%;height:100%;min-height:120px;box-sizing:border-box;overflow:hidden;background:repeating-linear-gradient(135deg,#EBE4D5 0px,#EBE4D5 10px,#E3DAC7 10px,#E3DAC7 20px);border:1px solid #C9BEA6;display:flex;align-items:center;justify-content:center;">
+  <sc-if value="{{ hasImage }}" hint-placeholder-val="{{ false }}">
+    <img src="{{ image }}" alt="{{ subject }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ objectPosition }};display:block;">
+  </sc-if>
+  <sc-if value="{{ noImage }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <span style="position:absolute;top:12px;left:12px;width:16px;height:16px;border-top:1.5px solid #201D18;border-left:1.5px solid #201D18;"></span>
+      <span style="position:absolute;top:12px;right:12px;width:16px;height:16px;border-top:1.5px solid #201D18;border-right:1.5px solid #201D18;"></span>
+      <span style="position:absolute;bottom:12px;left:12px;width:16px;height:16px;border-bottom:1.5px solid #201D18;border-left:1.5px solid #201D18;"></span>
+      <span style="position:absolute;bottom:12px;right:12px;width:16px;height:16px;border-bottom:1.5px solid #201D18;border-right:1.5px solid #201D18;"></span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ fullMode }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;top:12px;right:34px;font:500 9px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8A6A2F;text-transform:uppercase;">{{ ratioLabel }}</div>
+  </sc-if>
+
+  <sc-if value="{{ fullMode }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width:82%;background:rgba(246,242,233,0.86);border:1px solid #C9BEA6;padding:16px 18px;box-sizing:border-box;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px;">
+        <span style="color:#C68F45;font-size:14px;line-height:1;">&#9671;</span>
+        <span style="font:600 10px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#201D18;text-transform:uppercase;">Image placeholder</span>
+      </div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font:400 11px/1.4 'IBM Plex Mono',monospace;color:#514B40;">
+        <span style="color:#9C6E2E;font-weight:500;">Subject</span><span>{{ subject }}</span>
+        <span style="color:#9C6E2E;font-weight:500;">Orient.</span><span>{{ orientation }}</span>
+        <span style="color:#9C6E2E;font-weight:500;">Crop</span><span>{{ crop }}</span>
+        <span style="color:#9C6E2E;font-weight:500;">Light</span><span>{{ lighting }}</span>
+        <span style="color:#9C6E2E;font-weight:500;">Comp.</span><span>{{ composition }}</span>
+        <span style="color:#9C6E2E;font-weight:500;">Rights</span><span>{{ rights }}</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ compactCenter }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:50%;transform:translateY(-50%);right:10px;left:auto;max-width:52%;display:flex;justify-content:flex-end;pointer-events:none;">
+      <div style="background:rgba(32,29,24,0.82);padding:6px 9px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#C68F45;font-size:10px;line-height:1;">&#9671;</span>
+          <span style="font:600 8px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#E4DDCD;text-transform:uppercase;">Image &mdash; {{ ratioLabel }}</span>
+        </div>
+        <div style="font:400 9px/1.3 'IBM Plex Mono',monospace;color:#C9BEA6;margin-top:4px;">{{ subject }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ compactTop }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:38px;right:10px;left:auto;max-width:52%;display:flex;justify-content:flex-end;pointer-events:none;">
+      <div style="background:rgba(32,29,24,0.82);padding:6px 9px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#C68F45;font-size:10px;line-height:1;">&#9671;</span>
+          <span style="font:600 8px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#E4DDCD;text-transform:uppercase;">Image &mdash; {{ ratioLabel }}</span>
+        </div>
+        <div style="font:400 9px/1.3 'IBM Plex Mono',monospace;color:#C9BEA6;margin-top:4px;">{{ subject }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ clean }}" hint-placeholder-val="{{ false }}">
+    <span style="color:rgba(198,143,69,0.5);font-size:24px;line-height:1;">&#9671;</span>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:300},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;image&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;objectPosition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;center&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;ratioLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Landscape&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;subject&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Documentary field image&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;orientation&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Landscape&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;crop&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Medium-wide&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;lighting&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Natural light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;composition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Subject right&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;rights&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Approved campaign-use image&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const show = this.props.showLabels ?? true;
+    const compact = this.props.variant === 'compact';
+    const chipTop = this.props.chipTop === true || this.props.chipTop === 'true';
+    const image = this.props.image || '';
+    const hasImage = !!image;
+    return {
+      hasImage,
+      noImage: !hasImage,
+      image,
+      objectPosition: this.props.objectPosition || 'center',
+      fullMode: !hasImage && show && !compact,
+      compactCenter: !hasImage && show && compact && !chipTop,
+      compactTop: !hasImage && show && compact && chipTop,
+      clean: !hasImage && !show,
+      ratioLabel: this.props.ratioLabel ?? '',
+      subject: this.props.subject ?? '—',
+      orientation: this.props.orientation ?? '—',
+      crop: this.props.crop ?? '—',
+      lighting: this.props.lighting ?? '—',
+      composition: this.props.composition ?? '—',
+      rights: this.props.rights ?? '—'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#E4DDCD;}
+  a{color:#9C6E2E;text-decoration:none;}
+  a:hover{color:#C68F45;}
+</style>
+</helmet>
+<div style="background:#E4DDCD;font-family:'Archivo',sans-serif;color:#201D18;padding:0 0 100px;">
+
+  <div style="position:sticky;top:0;z-index:50;background:rgba(32,29,24,0.96);backdrop-filter:blur(6px);border-bottom:1px solid #4A4438;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="height:26px;width:auto;display:block;">
+      <span style="font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#E4DDCD;text-transform:uppercase;">Final Campaign QA Report</span>
+    </div>
+    <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#9C927E;text-transform:uppercase;">PD26 &middot; Quality-control review</span>
+  </div>
+
+  <div style="max-width:1120px;margin:0 auto;padding:0 40px;">
+
+    <!-- COVER -->
+    <section style="margin-top:46px;">
+      <div style="background:#201D18;color:#EDE7D9;padding:52px 48px;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(198,143,69,0.05) 0,rgba(198,143,69,0.05) 1px,transparent 1px,transparent 28px);"></div>
+        <div style="position:relative;">
+          <div style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.28em;color:#C68F45;text-transform:uppercase;">Final creative quality-control review</div>
+          <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:50px;line-height:1.03;margin:24px 0 0;letter-spacing:-0.01em;color:#F6F2E9;">Peace Diamond Trade Mission<br>&mdash; campaign QA &amp; package</h1>
+          <p style="font-size:15.5px;line-height:1.55;color:#C9BEA6;max-width:660px;margin:22px 0 0;">Review of all template assets against the corrected campaign DOCX and XLSX as the source of truth. Empower Africa is the sole organiser, manager and programme operator. Source of visual identity: existing Empower Africa brand kit; Peace Diamond logo used unaltered.</p>
+          <div style="display:flex;gap:34px;flex-wrap:wrap;margin-top:32px;">
+            <div><div style="font-family:'Newsreader',serif;font-size:34px;color:#F6F2E9;">5</div><div style="font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;margin-top:4px;">Deliverable files</div></div>
+            <div><div style="font-family:'Newsreader',serif;font-size:34px;color:#F6F2E9;">200+</div><div style="font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;margin-top:4px;">Template artboards &amp; scenes</div></div>
+            <div><div style="font-family:'Newsreader',serif;font-size:34px;color:#C68F45;">2</div><div style="font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;margin-top:4px;">Blocking approvals open</div></div>
+            <div><div style="font-family:'Newsreader',serif;font-size:34px;color:#F6F2E9;">0</div><div style="font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;margin-top:4px;">Rapaport references found</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#C68F45;color:#201D18;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span style="font:600 13px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;">VERDICT &mdash; CONDITIONAL PASS</span>
+        <span style="font-size:13px;font-weight:500;">Cleared for internal review &amp; production build. NOT cleared for public publication until brand kit is applied and two factual approvals close.</span>
+      </div>
+    </section>
+
+    <!-- ASSET REGISTER (deliverables reviewed) -->
+    <section data-screen-label="Asset register" style="margin-top:56px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">01</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;margin:0;letter-spacing:-0.01em;">Assets reviewed</h2>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:1.7fr 2.2fr 0.8fr 0.9fr;background:#201D18;color:#EDE7D9;font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;">
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">File</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Scope</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Count</div>
+          <div style="padding:11px 14px;">Status</div>
+        </div>
+        <sc-for list="{{ assets }}" as="a" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:1.7fr 2.2fr 0.8fr 0.9fr;border-top:1px solid #D8CFBB;font-size:12px;">
+            <div style="padding:10px 14px;border-right:1px solid #C9BEA6;"><a href="{{ a.href }}" style="font-weight:600;">{{ a.file }}</a></div>
+            <div style="padding:10px 14px;border-right:1px solid #C9BEA6;color:#4B463C;">{{ a.scope }}</div>
+            <div style="padding:10px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#4B463C;">{{ a.count }}</div>
+            <div style="padding:10px 14px;"><span style="{{ a.badgeStyle }}">{{ a.status }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- QA CHECKLISTS -->
+    <section data-screen-label="QA checklists" style="margin-top:56px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">02</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;margin:0;letter-spacing:-0.01em;">QA checklists</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;">
+        <sc-for list="{{ checklists }}" as="cl" hint-placeholder-count="4">
+          <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:20px 22px;">
+            <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C6E2E;text-transform:uppercase;">{{ cl.title }}</div>
+            <div style="display:flex;flex-direction:column;gap:1px;margin-top:14px;">
+              <sc-for list="{{ cl.rows }}" as="r" hint-placeholder-count="6">
+                <div style="display:flex;gap:11px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #DED4BF;">
+                  <span style="{{ r.markStyle }}">{{ r.mark }}</span>
+                  <span style="font-size:12.5px;line-height:1.4;color:#3B372F;flex:1;">{{ r.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- PLATFORM QA -->
+    <section data-screen-label="Platform QA" style="margin-top:56px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">03</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;margin:0;letter-spacing:-0.01em;">Platform &amp; format QA</h2>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:1.1fr 1.4fr 2.2fr 0.7fr;background:#201D18;color:#EDE7D9;font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;">
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Format</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Used in</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Safe-zone / density check</div>
+          <div style="padding:11px 14px;">Pass</div>
+        </div>
+        <sc-for list="{{ platforms }}" as="p" hint-placeholder-count="7">
+          <div style="display:grid;grid-template-columns:1.1fr 1.4fr 2.2fr 0.7fr;border-top:1px solid #D8CFBB;font-size:11.5px;">
+            <div style="padding:9px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#9C6E2E;">{{ p.size }}</div>
+            <div style="padding:9px 14px;border-right:1px solid #C9BEA6;color:#4B463C;">{{ p.used }}</div>
+            <div style="padding:9px 14px;border-right:1px solid #C9BEA6;color:#3B372F;">{{ p.note }}</div>
+            <div style="padding:9px 14px;color:#2F7A50;font-weight:600;">&#10003;</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;">
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:14px 16px;font-size:12px;line-height:1.45;color:#3B372F;"><b style="color:#9C6E2E;">Carousel order</b> &mdash; all three carousels verified cover &rarr; build &rarr; single CTA close; pager n/8 on every card.</div>
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:14px 16px;font-size:12px;line-height:1.45;color:#3B372F;"><b style="color:#9C6E2E;">Story/Reel safe zones</b> &mdash; lockup + copy held clear of top 250px / bottom 320px on 1080&times;1920.</div>
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:14px 16px;font-size:12px;line-height:1.45;color:#3B372F;"><b style="color:#9C6E2E;">Subtitle areas</b> &mdash; burned-in caption band specified lower-third, inside safe zone, on all video scenes.</div>
+      </div>
+    </section>
+
+    <!-- PACKAGE STRUCTURE 01-12 -->
+    <section data-screen-label="Package structure" style="margin-top:56px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">04</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;margin:0;letter-spacing:-0.01em;">Delivery package structure</h2>
+        <span style="margin-left:auto;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Folder map &rarr; current source files</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;">
+        <sc-for list="{{ packages }}" as="pk" hint-placeholder-count="12">
+          <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:15px 17px;display:flex;gap:14px;align-items:flex-start;">
+            <span style="font:600 12px/1 'IBM Plex Mono',monospace;color:#C68F45;min-width:26px;padding-top:2px;">{{ pk.n }}</span>
+            <div style="flex:1;">
+              <div style="font-weight:600;font-size:13.5px;">{{ pk.name }}</div>
+              <div style="font-size:11.5px;color:#6B6456;line-height:1.45;margin-top:4px;">{{ pk.maps }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:14px;background:#201D18;color:#EDE7D9;padding:16px 20px;font-size:12.5px;line-height:1.55;">Each design file carries its own <b style="color:#C68F45;">Placeholder preview / Clean image-ready</b> toggle &mdash; so the editable, preview and clean-image-ready packages are the same source files in different states, not three separate rebuilds. Folders 10 &amp; 11 are export states of 02&ndash;08, not new artwork.</div>
+    </section>
+
+    <!-- OUTSTANDING APPROVALS -->
+    <section data-screen-label="Outstanding approvals" style="margin-top:56px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #A8443A;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#A8443A;">05</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;margin:0;letter-spacing:-0.01em;">Outstanding approval list</h2>
+        <span style="margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#A8443A;text-transform:uppercase;">Must close before public publication</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px;">
+        <sc-for list="{{ approvals }}" as="ap" hint-placeholder-count="8">
+          <div style="border:1px solid #C9BEA6;border-left:3px solid {{ ap.color }};background:#EFE9DB;padding:14px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;">
+            <span style="{{ ap.tagStyle }}">{{ ap.level }}</span>
+            <div><div style="font-weight:600;font-size:13.5px;">{{ ap.item }}</div><div style="font-size:12px;color:#6B6456;line-height:1.4;margin-top:3px;">{{ ap.detail }}</div></div>
+            <span style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#8F846E;text-transform:uppercase;text-align:right;white-space:nowrap;">{{ ap.owner }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- IMAGE + FOOTAGE REGISTER SUMMARY -->
+    <section data-screen-label="Placeholder register" style="margin-top:56px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">06</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;margin:0;letter-spacing:-0.01em;">Image &amp; footage requirement register</h2>
+        <span style="margin-left:auto;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Consolidated &middot; consent flagged</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;">
+        <sc-for list="{{ placeholders }}" as="ph" hint-placeholder-count="10">
+          <div style="border:1px solid #C9BEA6;border-left:3px solid #C68F45;background:#EFE9DB;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;">
+            <div style="font-size:12.5px;color:#3B372F;">{{ ph.subject }}</div>
+            <span style="{{ ph.consentStyle }}">{{ ph.consent }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:#6B6456;line-height:1.5;">Full per-asset briefs live inside each design file's own register section (image briefs, footage acquisition brief). Every placeholder is editable, labelled with subject / orientation / crop / treatment / rights, replaceable without rebuilding, and has a clean image-ready state via the file's toggle.</div>
+    </section>
+
+    <footer style="margin-top:64px;border-top:1px solid #C9BEA6;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="assets/peace-diamond-logo.png" style="width:28px;height:auto;"><div><div style="font-family:'Newsreader',serif;font-size:15px;">Peace Diamond Trade Mission</div><div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-top:3px;">Organised and managed by Empower Africa</div></div></div>
+      <div style="font:400 11px 'IBM Plex Mono',monospace;color:#8F846E;text-align:right;line-height:1.6;">Final QA report v1 &middot; conditional pass<br>Confirm Empower Africa brand kit before public release</div>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const pass = { padding:'4px 10px', font:"600 9px/1 'IBM Plex Mono',monospace", letterSpacing:'.08em', textTransform:'uppercase', color:'#2F7A50', border:'1px solid #A9C0AE', background:'#E6EEE4', whiteSpace:'nowrap' };
+    const cond = { padding:'4px 10px', font:"600 9px/1 'IBM Plex Mono',monospace", letterSpacing:'.08em', textTransform:'uppercase', color:'#9C6E2E', border:'1px solid #D8C08A', background:'#F3E9D2', whiteSpace:'nowrap' };
+
+    const assets = [
+      { file:'Campaign System', href:'Peace Diamond Campaign System.dc.html', scope:'Creative direction, type, logo hierarchy, placeholder library, layouts, 6 concepts', count:'1 board', status:'Conditional', badgeStyle:cond },
+      { file:'Meta Static', href:'Peace Diamond Meta Templates.dc.html', scope:'6 concepts \u00d7 2 versions \u00d7 3 formats + registers', count:'36', status:'Conditional', badgeStyle:cond },
+      { file:'Meta Carousels', href:'Peace Diamond Carousels.dc.html', scope:'3 carousels \u00d7 8 cards \u00d7 2 formats + registers', count:'48', status:'Conditional', badgeStyle:cond },
+      { file:'Google & YouTube', href:'Peace Diamond Google Templates.dc.html', scope:'6 concepts \u00d7 4 formats \u00d7 doc/info, end-frame, video, price', count:'51', status:'Conditional', badgeStyle:cond },
+      { file:'Video Storyboards', href:'Peace Diamond Video Storyboards.dc.html', scope:'9 storyboards, shot list, VO, OST, subtitles, thumbnails, end frames', count:'9 boards', status:'Conditional', badgeStyle:cond }
+    ];
+
+    const y = { mark:'\u2713', markStyle:{ color:'#2F7A50', fontWeight:700, fontSize:'13px', lineHeight:'1.3', minWidth:'14px' } };
+    const w = { mark:'!', markStyle:{ color:'#9C6E2E', fontWeight:700, fontSize:'13px', lineHeight:'1.3', minWidth:'14px' } };
+    const mk = (rows) => rows.map(r => ({ label:r[1], mark:r[0]===1?y.mark:w.mark, markStyle:r[0]===1?y.markStyle:w.markStyle }));
+
+    const checklists = [
+      { title:'Brand QA', rows: mk([
+        [0,'Empower Africa brand kit \u2014 structure follows it; exact colours & logo file to be swapped from kit before release (placeholder marked in every file)'],
+        [1,'Typography applied consistently (Newsreader / Archivo / IBM Plex Mono) across all files'],
+        [1,'Peace Diamond logo used unaltered \u2014 no recolour, redraw or distortion'],
+        [1,'Empower Africa identified as sole organiser & manager on every asset'],
+        [0,'Empower Africa logo shown as labelled lock-up frame \u2014 awaiting approved file'],
+        [1,'No prior partner lock-ups present'] ]) },
+      { title:'Placeholder QA', rows: mk([
+        [1,'Every image/footage placeholder is editable & clearly labelled'],
+        [1,'Subject, orientation, crop/composition and rights stated on each'],
+        [1,'Consent flagged where people are identifiable'],
+        [1,'Replaceable without rebuilding \u2014 label auto-removes in clean state'],
+        [1,'None presented as a final approved photograph'],
+        [1,'Clean image-ready state available via per-file toggle'] ]) },
+      { title:'Factual QA', rows: mk([
+        [1,'Peace Diamond Trade Mission \u00b7 Sierra Leone \u00b7 11\u201316 October 2026 correct throughout'],
+        [1,'CTAs correct \u2014 Apply to Join the Delegation / Request Mission Information'],
+        [1,'URL peacediamond.com/trade-mission/ on end frames'],
+        [1,'No unconfirmed capacity; no unconfirmed deadline'],
+        [1,'No unverified testimonial \u2014 approved-quote fields only'],
+        [1,'No guaranteed-outcome language; \u201Csubmission does not guarantee acceptance\u201D used'] ]) },
+      { title:'Exclusions QA', rows: mk([
+        [1,'No Rapaport reference \u2014 full-text scan clean across all files'],
+        [1,'No Ezi Rapaport reference'],
+        [1,'No \u201Call-inclusive\u201D \u2014 \u201Ccore mission fee\u201D used (US$3,500)'],
+        [1,'No sourced or AI-generated photography'],
+        [1,'No decorative motifs without purpose; no tourism styling'],
+        [1,'No poverty / saviour framing in briefs'] ]) }
+    ];
+
+    const platforms = [
+      { size:'1080\u00d71080', used:'Meta static, carousel', note:'Lockup + band within 84px margins; CTA editorial, not a fake button' },
+      { size:'1080\u00d71350', used:'Meta static, carousel', note:'4:5 primary attention frame; headline balanced, safe' },
+      { size:'1080\u00d71920', used:'Stories, Reels, video', note:'Copy held clear of top/bottom UI overlap zones' },
+      { size:'1200\u00d7628', used:'Google, retargeting', note:'Minimal text; split image + panel legible at small scale' },
+      { size:'1200\u00d71200', used:'Google Demand Gen', note:'Square doc/info both within text density guidance' },
+      { size:'960\u00d71200', used:'Google Demand Gen', note:'Portrait crop retains headline hierarchy' },
+      { size:'1920\u00d71080', used:'YouTube, end frames', note:'Left-third text-safe; thumbnail headline legible at small size' }
+    ];
+
+    const packages = [
+      { n:'01', name:'Brand_and_Source_Files', maps:'assets/peace-diamond-logo.png + shared components (ImagePlaceholder, MetaAd, CarouselCard, GoogleAd, StoryScene). Empower Africa logo/colour pending.' },
+      { n:'02', name:'Meta_Static_Templates', maps:'Peace Diamond Meta Templates.dc.html \u2014 36 artboards' },
+      { n:'03', name:'Meta_Carousel_Templates', maps:'Peace Diamond Carousels.dc.html \u2014 48 cards' },
+      { n:'04', name:'Meta_Reels_Storyboards', maps:'Video Storyboards \u2014 boards V2, V3 (15s/30s Reels)' },
+      { n:'05', name:'Google_Templates', maps:'Peace Diamond Google Templates.dc.html \u2014 48 + price card' },
+      { n:'06', name:'YouTube_Templates', maps:'Google file (end-frame, video scene, thumbnails) + Storyboards V1, V4' },
+      { n:'07', name:'Retargeting_Templates', maps:'Google 1200\u00d7628 set + Storyboard V8 (15s retargeting)' },
+      { n:'08', name:'Testimonial_Templates', maps:'Storyboard V5 + Campaign System testimonial layout' },
+      { n:'09', name:'Image_Placeholder_Briefs', maps:'Register sections inside each file + this report \u00a706' },
+      { n:'10', name:'Clean_Image_Ready_Templates', maps:'Every file in \u201CClean image-ready\u201D toggle state' },
+      { n:'11', name:'Editable_Source_Files', maps:'All .dc.html files (default editable state)' },
+      { n:'12', name:'Final_QA_Report', maps:'This file \u2014 Peace Diamond Final QA Report.dc.html' }
+    ];
+
+    const blk = { level:'BLOCKER', color:'#A8443A', tagStyle:{ font:"600 9px/1 'IBM Plex Mono',monospace", letterSpacing:'.08em', color:'#A8443A', border:'1px solid #C29A93', padding:'5px 9px', textTransform:'uppercase', whiteSpace:'nowrap' } };
+    const hold = { level:'HOLD', color:'#9C6E2E', tagStyle:{ font:"600 9px/1 'IBM Plex Mono',monospace", letterSpacing:'.08em', color:'#9C6E2E', border:'1px solid #D8C08A', padding:'5px 9px', textTransform:'uppercase', whiteSpace:'nowrap' } };
+    const approvals = [
+      { ...blk, item:'Apply Empower Africa brand kit', detail:'Swap exact brand colours, approved logo file, and confirm typography against the saved kit. Currently structural placeholders.', owner:'Empower Africa brand' },
+      { ...blk, item:'Confirm & apply logo lock-up', detail:'Approved Empower Africa logo file into every organiser lock-up frame.', owner:'Empower Africa brand' },
+      { ...hold, item:'Delegate capacity number', detail:'DOCX says 15, consent says 20 \u2014 do not publish scarcity until reconciled.', owner:'Programme lead' },
+      { ...hold, item:'Application deadline', detail:'No public \u201Capply by\u201D date until confirmed.', owner:'Programme lead' },
+      { ...hold, item:'Mission dates publication', detail:'11\u201316 Oct built internally; publish only after recorded sign-off.', owner:'Programme lead' },
+      { ...hold, item:'Fee inclusions & deposit terms', detail:'Confirm what US$3,500 covers; deposit / refund / cancellation not for public copy yet.', owner:'Operations' },
+      { ...hold, item:'Approved testimonial(s)', detail:'Verbatim quote + name/role/org + release before any testimonial asset goes live.', owner:'Delegate relations' },
+      { ...hold, item:'Peace Diamond Village footage rights', detail:'Verify project status and secure location permissions before capture/use.', owner:'Production' },
+      { ...hold, item:'Official URL & contact', detail:'Confirm peacediamond.com/trade-mission/ resolves and a monitored contact exists.', owner:'Digital' }
+    ];
+
+    const rc = { font:"600 8px/1 'IBM Plex Mono',monospace", letterSpacing:'.06em', color:'#A8443A', border:'1px solid #C29A93', padding:'3px 7px', textTransform:'uppercase', whiteSpace:'nowrap' };
+    const gc = { font:"600 8px/1 'IBM Plex Mono',monospace", letterSpacing:'.06em', color:'#4E7A5E', border:'1px solid #A9C0AE', padding:'3px 7px', textTransform:'uppercase', whiteSpace:'nowrap' };
+    const P = (s,c,req) => ({ subject:s, consent:c, consentStyle:req?rc:gc });
+    const placeholders = [
+      P('Documentary source environment','No people',false),
+      P('Delegate field briefing','Consent',true),
+      P('Community engagement','Consent',true),
+      P('Peace Diamond Village','Verify + permit',true),
+      P('Mining environment (artisanal)','Site + worker',true),
+      P('Delegate portrait','Model release',true),
+      P('Testimonial portrait / interview','Signed release',true),
+      P('Freetown / Kono sense of place','Location permit',true),
+      P('Provenance & traceability detail','If identifiable',true),
+      P('Round-table / stakeholder dialogue','Attendee consent',true)
+    ];
+
+    return { assets, checklists, platforms, packages, approvals, placeholders };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+</helmet>
+<div style="{{ rootStyle }}">
+
+  <sc-if value="{{ isImage }}" hint-placeholder-val="{{ true }}">
+    <dc-import name="ImagePlaceholder" variant="compact" chip-top="true" show-labels="{{ showLabels }}" ratio-label="{{ ratioLabel }}" subject="{{ subject }}" orientation="{{ orientation }}" crop="{{ crop }}" lighting="{{ lighting }}" composition="{{ composition }}" rights="{{ rights }}" style="{{ imgStyle }}" hint-size="100%,100%"></dc-import>
+    <div style="{{ scrimStyle }}"></div>
+  </sc-if>
+
+  <sc-if value="{{ isInkTexture }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ textureStyle }}"></div>
+  </sc-if>
+
+  <!-- top rail -->
+  <div style="{{ railStyle }}">
+    <div style="{{ railLeftStyle }}">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="{{ railLogoStyle }}">
+      <span style="{{ railTextStyle }}">Peace Diamond Trade Mission</span>
+    </div>
+    <span style="{{ pagerStyle }}">{{ pager }}</span>
+  </div>
+
+  <!-- body -->
+  <div style="{{ bodyStyle }}">
+    <div style="{{ kickerStyle }}">{{ kicker }}</div>
+    <div style="{{ titleStyle }}">{{ title }}</div>
+    <div style="{{ subStyle }}">{{ sub }}</div>
+    <div style="{{ ctaStyle }}">{{ cta }}</div>
+  </div>
+
+  <!-- footer organiser -->
+  <div style="{{ footStyle }}">{{ foot }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:360},&quot;kind&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;cover&quot;,&quot;statement&quot;,&quot;image&quot;,&quot;cta&quot;],&quot;default&quot;:&quot;statement&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;format&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;square&quot;,&quot;tall&quot;],&quot;default&quot;:&quot;square&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;kicker&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sub&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;cta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;pager&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;foot&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Organised and managed by Empower Africa&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;subject&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;orientation&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;crop&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;lighting&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;composition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;rights&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const kind = p.kind || 'statement';   // cover | statement | image | cta
+    const fmt = p.format === 'tall' ? 'tall' : 'square';
+    const W = 1080, H = fmt === 'tall' ? 1350 : 1080;
+    const show = p.showLabels ?? true;
+
+    const ink = '#201D18', gold = '#C68F45', cream = '#F6F2E9', dim = '#C9BEA6', paper = '#EFE9DB';
+    const side = 76;
+    const isImage = kind === 'image';
+    const isCover = kind === 'cover';
+    const isCta = kind === 'cta';
+    const darkBg = isImage || isCover || isCta;
+
+    // body vertical placement
+    let bodyPos;
+    if (isImage) bodyPos = { position:'absolute', left:side+'px', right:side+'px', bottom:(fmt==='tall'?96:84)+'px' };
+    else bodyPos = { position:'absolute', left:side+'px', right:side+'px', top:'50%', transform:'translateY(-50%)' };
+    if (isCover) bodyPos = { position:'absolute', left:side+'px', right:side+'px', bottom:(fmt==='tall'?150:120)+'px' };
+
+    const titleSize = isCover ? (fmt==='tall'?112:98) : isCta ? (fmt==='tall'?92:82) : (fmt==='tall'?82:74);
+    const titleColor = darkBg ? cream : ink;
+    const kickerColor = gold;
+    const subColor = darkBg ? dim : '#4B463C';
+
+    return {
+      showLabels: show,
+      isImage,
+      isInkTexture: isCover || isCta,
+      ratioLabel: fmt === 'tall' ? '4:5' : '1:1',
+      subject:p.subject, orientation:p.orientation, crop:p.crop, lighting:p.lighting, composition:p.composition, rights:p.rights,
+      kicker: p.kicker || '', title: p.title || '', sub: p.sub || '', cta: p.cta || '', foot: p.foot || 'Organised and managed by Empower Africa',
+      pager: p.pager || '',
+
+      rootStyle: { position:'relative', width:W+'px', height:H+'px', background: darkBg ? ink : paper, overflow:'hidden', fontFamily:"Archivo, sans-serif" },
+      imgStyle: { position:'absolute', inset:'0' },
+      scrimStyle: { position:'absolute', left:0, right:0, bottom:0, height:'70%', background:'linear-gradient(to top, rgba(18,16,13,0.95) 34%, rgba(18,16,13,0.55) 66%, rgba(18,16,13,0))' },
+      textureStyle: { position:'absolute', inset:0, background:'repeating-linear-gradient(135deg, rgba(198,143,69,0.05) 0px, rgba(198,143,69,0.05) 1px, transparent 1px, transparent 30px)' },
+
+      railStyle: { position:'absolute', top:(fmt==='tall'?60:54)+'px', left:side+'px', right:side+'px', display:'flex', alignItems:'center', justifyContent:'space-between', zIndex:3 },
+      railLeftStyle: { display:'flex', alignItems:'center', gap:'14px' },
+      railLogoStyle: { width:'46px', height:'auto', display:'block' },
+      railTextStyle: { font:"600 20px/1 'IBM Plex Mono', monospace", letterSpacing:'.14em', color: darkBg ? cream : ink, textTransform:'uppercase' },
+      pagerStyle: { font:"600 20px/1 'IBM Plex Mono', monospace", letterSpacing:'.1em', color: gold },
+
+      bodyStyle: { ...bodyPos, zIndex:3 },
+      kickerStyle: { font:"600 26px/1 'IBM Plex Mono', monospace", letterSpacing:'.2em', color:kickerColor, textTransform:'uppercase', display: p.kicker ? 'block':'none' },
+      titleStyle: { fontFamily:"Newsreader, serif", fontWeight:400, fontSize:titleSize+'px', lineHeight:'1.02', letterSpacing:'-0.01em', color:titleColor, margin:(p.kicker?'26px':'0')+' 0 0', textWrap:'balance' },
+      subStyle: { font:"400 34px/1.4 Archivo, sans-serif", color:subColor, margin:'26px 0 0', maxWidth:'88%', display: p.sub ? 'block':'none' },
+      ctaStyle: { font:"700 38px/1 Archivo, sans-serif", color:gold, letterSpacing:'.01em', borderBottom:'3px solid '+gold, paddingBottom:'12px', display: p.cta ? 'inline-block':'none', marginTop:'34px' },
+
+      footStyle: { position:'absolute', left:side+'px', bottom:(fmt==='tall'?56:48)+'px', font:"500 20px/1.4 'IBM Plex Mono', monospace", letterSpacing:'.1em', color: darkBg ? '#8F846E' : '#6B6456', textTransform:'uppercase', zIndex:3 }
+    };
+  }
+}
+</script>
+</body>
+</html>

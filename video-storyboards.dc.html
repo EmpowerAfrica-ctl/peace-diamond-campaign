@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#E4DDCD;}
+  a{color:#9C6E2E;text-decoration:none;}
+  a:hover{color:#C68F45;}
+</style>
+</helmet>
+<div style="background:#E4DDCD;font-family:'Archivo',sans-serif;color:#201D18;padding:0 0 100px;">
+
+  <div style="position:sticky;top:0;z-index:50;background:rgba(32,29,24,0.96);backdrop-filter:blur(6px);border-bottom:1px solid #4A4438;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="height:26px;width:auto;display:block;">
+      <span style="font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#E4DDCD;text-transform:uppercase;">Video Storyboards &amp; Motion Templates</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C927E;text-transform:uppercase;">Footage state</span>
+      <div style="display:flex;border:1px solid #5A5344;overflow:hidden;">
+        <button onClick="{{ setPreview }}" style="{{ previewBtnStyle }}">Placeholder preview</button>
+        <button onClick="{{ setClean }}" style="{{ cleanBtnStyle }}">Clean footage-ready</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+
+    <section style="margin-top:44px;">
+      <div style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.26em;color:#9C6E2E;text-transform:uppercase;">Video &amp; motion package · PD26</div>
+      <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:46px;line-height:1.04;margin:18px 0 0;letter-spacing:-0.01em;">Peace Diamond Trade Mission —<br>video storyboards &amp; motion templates</h1>
+      <p style="font-size:15px;line-height:1.55;color:#4B463C;max-width:740px;margin:18px 0 0;">Nine editable storyboards, scene by scene, with voice-over, on-screen text, labelled footage placeholders, shot type, movement, transition, subtitle treatment and rights. No footage has been provided — every scene is a labelled brief. Toggle <b>Clean footage-ready</b> to strip labels. Organised and managed exclusively by Empower Africa; no Rapaport references.</p>
+    </section>
+
+    <!-- STORYBOARDS -->
+    <sc-for list="{{ boards }}" as="b" hint-placeholder-count="9">
+      <section data-screen-label="{{ b.label }}" style="margin-top:56px;">
+        <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;flex-wrap:wrap;">
+          <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">{{ b.id }}</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;margin:0;letter-spacing:-0.01em;">{{ b.name }}</h2>
+          <span style="font:600 10px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#201D18;background:#D8CEB8;padding:5px 9px;text-transform:uppercase;">{{ b.total }}</span>
+          <span style="margin-left:auto;font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#4B463C;text-transform:uppercase;text-align:right;">Primary {{ b.primaryLabel }} · adapts to 9:16 / 1:1 / 16:9</span>
+        </div>
+        <div style="margin-top:22px;">
+          <dc-import name="StoryboardStrip" scenes="{{ b.scenes }}" ratio="{{ b.ratio }}" ratio-label="{{ b.primaryLabel }}" subtitle="{{ b.subtitle }}" show-labels="{{ showLabels }}" hint-size="100%,360px"></dc-import>
+        </div>
+        <sc-if value="{{ b.isTestimonial }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:16px;border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:18px 20px;">
+            <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#A8443A;text-transform:uppercase;">Approved delegate testimonial required — do not invent a quote</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;">
+              <div style="border:1px dashed #B7AE97;padding:10px 12px;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Name<br><span style="color:#201D18;">&nbsp;</span></div>
+              <div style="border:1px dashed #B7AE97;padding:10px 12px;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Role<br><span style="color:#201D18;">&nbsp;</span></div>
+              <div style="border:1px dashed #B7AE97;padding:10px 12px;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Organisation<br><span style="color:#201D18;">&nbsp;</span></div>
+              <div style="border:1px dashed #B7AE97;padding:10px 12px;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Mission year<br><span style="color:#201D18;">&nbsp;</span></div>
+              <div style="border:1px dashed #B7AE97;padding:10px 12px;grid-column:span 2;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Approved quote<br><span style="color:#201D18;">&nbsp;</span></div>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+    </sc-for>
+
+    <!-- SHOT LIST -->
+    <section data-screen-label="Shot list" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">§</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Master shot list</h2>
+        <span style="margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#4B463C;text-transform:uppercase;">{{ shotCount }} scenes across 9 boards</span>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:1.2fr 0.5fr 0.5fr 2fr 1fr;background:#201D18;color:#EDE7D9;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;">
+          <div style="padding:10px 12px;border-right:1px solid #4A4438;">Board</div>
+          <div style="padding:10px 12px;border-right:1px solid #4A4438;">SC</div>
+          <div style="padding:10px 12px;border-right:1px solid #4A4438;">Dur</div>
+          <div style="padding:10px 12px;border-right:1px solid #4A4438;">Shot / footage</div>
+          <div style="padding:10px 12px;">Movement</div>
+        </div>
+        <sc-for list="{{ shotList }}" as="r" hint-placeholder-count="12">
+          <div style="display:grid;grid-template-columns:1.2fr 0.5fr 0.5fr 2fr 1fr;border-top:1px solid #D8CFBB;font-size:10.5px;">
+            <div style="padding:8px 12px;border-right:1px solid #C9BEA6;color:#4B463C;">{{ r.board }}</div>
+            <div style="padding:8px 12px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#9C6E2E;">{{ r.num }}</div>
+            <div style="padding:8px 12px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#4B463C;">{{ r.duration }}</div>
+            <div style="padding:8px 12px;border-right:1px solid #C9BEA6;">{{ r.shot }}</div>
+            <div style="padding:8px 12px;color:#4B463C;">{{ r.movement }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- FOOTAGE ACQUISITION BRIEF -->
+    <section data-screen-label="Footage brief" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">§</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Footage acquisition brief</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;">
+        <sc-for list="{{ footageBrief }}" as="f" hint-placeholder-count="6">
+          <div style="border:1px solid #C9BEA6;border-left:3px solid #C68F45;background:#EFE9DB;padding:16px 18px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+              <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#9C6E2E;text-transform:uppercase;">{{ f.title }}</div>
+              <div style="font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#A8443A;text-transform:uppercase;border:1px solid #C29A93;padding:3px 7px;white-space:nowrap;">{{ f.consent }}</div>
+            </div>
+            <div style="font-size:12px;line-height:1.5;color:#3B372F;margin-top:10px;">{{ f.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:14px;background:#201D18;color:#EDE7D9;padding:16px 20px;font-size:12.5px;line-height:1.55;"><span style="color:#C68F45;font-weight:600;">Global footage rules —</span> shoot every setup in 9:16, 1:1 and 16:9 or frame 16:9 with protected centre for reframing. Natural documentary treatment; people shown with dignity and agency, never as spectacle. All location and identifiable-person permissions secured before capture. No stock diamond footage, no invented scenes.</div>
+    </section>
+
+    <!-- VO SCRIPTS -->
+    <section data-screen-label="VO scripts" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">§</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Voice-over scripts</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:24px;">
+        <sc-for list="{{ boards }}" as="b" hint-placeholder-count="9">
+          <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:18px 20px;">
+            <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#9C6E2E;text-transform:uppercase;">{{ b.id }} · {{ b.name }} · {{ b.total }}</div>
+            <div style="font:400 15px/1.6 'Newsreader',serif;color:#201D18;margin-top:12px;">{{ b.voScript }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ON-SCREEN TEXT REGISTER + SUBTITLE STYLING -->
+    <section data-screen-label="OST &amp; subtitles" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">§</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">On-screen text register &amp; subtitle styling</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:24px;align-items:start;">
+        <div style="border:1px solid #C9BEA6;">
+          <div style="display:grid;grid-template-columns:1fr 2fr;background:#201D18;color:#EDE7D9;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;">
+            <div style="padding:10px 12px;border-right:1px solid #4A4438;">Board</div>
+            <div style="padding:10px 12px;">On-screen text (in order)</div>
+          </div>
+          <sc-for list="{{ ostRegister }}" as="o" hint-placeholder-count="9">
+            <div style="display:grid;grid-template-columns:1fr 2fr;border-top:1px solid #D8CFBB;font-size:11px;">
+              <div style="padding:9px 12px;border-right:1px solid #C9BEA6;color:#9C6E2E;font-family:'IBM Plex Mono',monospace;">{{ o.id }}</div>
+              <div style="padding:9px 12px;color:#3B372F;">{{ o.texts }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div>
+          <div style="border:1px solid #C9BEA6;background:#201D18;padding:22px;position:relative;overflow:hidden;">
+            <div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#C68F45;text-transform:uppercase;">Subtitle specimen</div>
+            <div style="margin-top:40px;display:flex;justify-content:center;">
+              <span style="background:rgba(18,16,13,0.7);color:#F6F2E9;font:600 15px/1.35 Archivo,sans-serif;padding:6px 12px;text-align:center;">Go beyond the trading desk<br>and examine the value chain.</span>
+            </div>
+          </div>
+          <div style="border:1px solid #C9BEA6;border-top:none;background:#EFE9DB;padding:16px 18px;">
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font:400 11px/1.4 'IBM Plex Mono',monospace;color:#514B40;">
+              <span style="color:#9C6E2E;">Font</span><span>Archivo 600, sentence case</span>
+              <span style="color:#9C6E2E;">Size</span><span>9:16 → 46–54px · 1:1 → 44px · 16:9 → 40px</span>
+              <span style="color:#9C6E2E;">Position</span><span>Lower third, inside safe zone, 2 lines max</span>
+              <span style="color:#9C6E2E;">Plate</span><span>70% ink plate behind text for contrast</span>
+              <span style="color:#9C6E2E;">Timing</span><span>Burned-in; verbatim to VO; hold min 1.2s</span>
+              <span style="color:#9C6E2E;">A11y</span><span>Always on — assume sound-off viewing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THUMBNAILS + END FRAME -->
+    <section data-screen-label="Thumbnails &amp; end frame" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">§</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Thumbnail &amp; end-frame templates</h2>
+      </div>
+      
+
+      <div style="margin-top:26px;font:600 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#6B6456;text-transform:uppercase;margin-bottom:12px;">Master end frame · three formats</div><div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:24px;">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3">
+          <div>
+            <div style="font:600 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#6B6456;text-transform:uppercase;margin-bottom:8px;">{{ t.title }}</div>
+            <div style="position:relative;width:400px;height:225px;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+              <dc-import name="ImagePlaceholder" variant="compact" chip-top="true" show-labels="{{ showLabels }}" ratio-label="16:9" subject="{{ t.subject }}" orientation="Landscape 16:9" crop="{{ t.crop }}" lighting="Natural documentary" composition="Left third for text" rights="Approved image required" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+              <div style="position:absolute;left:0;top:0;bottom:0;width:66%;padding:22px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to right,rgba(18,16,13,0.94) 55%,rgba(18,16,13,0));">
+                <div style="display:flex;align-items:center;gap:7px;"><img src="assets/peace-diamond-logo.png" style="width:20px;height:auto;"><span style="font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#C68F45;text-transform:uppercase;">Peace Diamond</span></div>
+                <div style="font-family:'Newsreader',serif;font-size:27px;line-height:1.05;color:#F6F2E9;margin-top:12px;max-width:90%;">{{ t.headline }}</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;">
+        <sc-for list="{{ endFrames }}" as="e" hint-placeholder-count="3">
+          <div>
+            <div style="font:400 9.5px/1.3 'IBM Plex Mono',monospace;color:#9C6E2E;margin-bottom:7px;">{{ e.filename }}</div>
+            <div style="{{ e.boxStyle }}">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(198,143,69,0.05) 0,rgba(198,143,69,0.05) 1px,transparent 1px,transparent 26px);"></div>
+              <img src="assets/peace-diamond-logo.png" style="width:{{ e.logo }};height:auto;position:relative;">
+              <div style="font-family:'Newsreader',serif;font-size:{{ e.title }};color:#F6F2E9;margin-top:14px;position:relative;text-align:center;line-height:1.12;">Peace Diamond Trade Mission</div>
+              <div style="font:500 {{ e.meta }} 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#C68F45;text-transform:uppercase;margin-top:12px;position:relative;text-align:center;line-height:1.5;">Sierra Leone · 11–16 October 2026</div>
+              <div style="font:700 {{ e.cta }} Archivo,sans-serif;color:#C68F45;border-bottom:2px solid #C68F45;padding-bottom:6px;margin-top:18px;position:relative;">Apply to Join the Delegation</div>
+              <div style="font:500 {{ e.foot }} 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#8F846E;text-transform:uppercase;margin-top:16px;position:relative;text-align:center;line-height:1.6;">Organised and managed by Empower Africa<br><span style="color:#C9BEA6;text-transform:none;letter-spacing:.02em;">peacediamond.com/trade-mission/</span></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <footer style="margin-top:70px;border-top:1px solid #C9BEA6;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="assets/peace-diamond-logo.png" style="width:28px;height:auto;"><div><div style="font-family:'Newsreader',serif;font-size:15px;">Peace Diamond Trade Mission</div><div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-top:3px;">Organised and managed by Empower Africa</div></div></div>
+      <div style="font:400 11px 'IBM Plex Mono',monospace;color:#8F846E;text-align:right;line-height:1.6;">Video &amp; motion package v1 · 9 storyboards<br>Brand colour &amp; Empower Africa logo shown as placeholders — confirm from brand kit</div>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;imageMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Placeholder preview&quot;,&quot;Clean image-ready&quot;],&quot;default&quot;:&quot;Placeholder preview&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { mode: 'preview' };
+
+  defs() {
+    const R = 'Location & identifiable-person permissions required';
+    const Rn = 'Approved campaign footage required';
+    const E = { end:true };
+    return [
+      { id:'V1', name:'6-second YouTube bumper', total:'6s', primary:'wide', ratio:'16/9', primaryLabel:'16:9',
+        voScript:'No VO. Music sting only. Text does the work \u2014 one idea, one CTA.',
+        scenes:[
+          { num:'01', duration:'3s', vo:'\u2014 (music)', ost:'Access the source.', subject:'Approved wide establishing footage of a Sierra Leone diamond-source environment', shot:'Wide establishing', movement:'Slow push-in', composition:'Environmental context, text-safe left', transition:'Hard cut', rights:R },
+          { num:'02', duration:'3s', vo:'\u2014 (sting)', ost:'Peace Diamond Trade Mission', ...E, duration_:'3s' }
+        ]},
+      { id:'V2', name:'15-second Meta Reel', total:'15s', primary:'story', ratio:'9/16', primaryLabel:'9:16',
+        voScript:'\u201CGo beyond the trading desk. A selected working delegation to the source of the diamond value chain \u2014 Sierra Leone, this October. Applications are personally reviewed.\u201D',
+        scenes:[
+          { num:'01', duration:'3s', vo:'Go beyond the trading desk.', ost:'Experience the Source', subject:'Wide documentary of a Sierra Leone diamond-source environment', shot:'Wide establishing', movement:'Slow pan', composition:'Environment first, workers respectfully framed', transition:'Cut', rights:R },
+          { num:'02', duration:'4s', vo:'A selected working delegation to the source of the value chain.', ost:'A Working Delegation', subject:'Delegates in a structured field briefing', shot:'Medium', movement:'Handheld, steady', composition:'Visible professional activity', transition:'Cut', rights:R },
+          { num:'03', duration:'4s', vo:'Sierra Leone, this October. Applications are personally reviewed.', ost:'Sierra Leone \u00b7 11\u201316 Oct 2026', subject:'Round-table between delegates and stakeholders', shot:'Medium-wide', movement:'Locked-off', composition:'Peer dialogue', transition:'Cut', rights:R },
+          { num:'04', duration:'4s', vo:'\u2014', ost:'Apply to Join the Delegation', ...E }
+        ]},
+      { id:'V3', name:'30-second Meta Reel', total:'30s', primary:'story', ratio:'9/16', primaryLabel:'9:16',
+        voScript:'\u201CEvery diamond has an origin. On the Peace Diamond Trade Mission you examine the value chain where it begins \u2014 provenance, traceability and the people behind every stone. Structured meetings, field observation and responsible-sourcing learning. Not a tour: a working delegation. Sierra Leone, 11 to 16 October 2026.\u201D',
+        scenes:[
+          { num:'01', duration:'4s', vo:'Every diamond has an origin.', ost:'Access the Source', subject:'Wide establishing of source environment', shot:'Wide', movement:'Slow push-in', composition:'Environmental context', transition:'Cut', rights:R },
+          { num:'02', duration:'5s', vo:'Examine the value chain where it begins \u2014 provenance and traceability.', ost:'From Mine to Market', subject:'Field evidence of provenance / traceability in context', shot:'Medium', movement:'Slow tilt', composition:'Detail with room for caption', transition:'Cut', rights:R },
+          { num:'03', duration:'5s', vo:'And the people behind every stone.', ost:'The People', subject:'Consented portrait with role, dignified', shot:'Chest-up portrait', movement:'Locked-off', composition:'Space for lower-third', transition:'Cut', rights:R },
+          { num:'04', duration:'6s', vo:'Structured meetings, field observation, responsible-sourcing learning.', ost:'A Working Delegation', subject:'Delegates in briefing with notebooks', shot:'Medium-wide', movement:'Handheld steady', composition:'Professional activity', transition:'Cut', rights:R },
+          { num:'05', duration:'5s', vo:'Not a tour. A working delegation. Sierra Leone, this October.', ost:'Sierra Leone \u00b7 11\u201316 Oct 2026', subject:'Round-table stakeholder dialogue', shot:'Medium-wide', movement:'Locked-off', composition:'Credible, balanced', transition:'Cut', rights:R },
+          { num:'06', duration:'5s', vo:'\u2014', ost:'Apply to Join the Delegation', ...E }
+        ]},
+      { id:'V4', name:'30-second YouTube video', total:'30s', primary:'wide', ratio:'16/9', primaryLabel:'16:9',
+        voScript:'\u201CThe diamond trade begins long before the showroom. The Peace Diamond Trade Mission takes a selected international delegation to Sierra Leone to examine sourcing at first hand \u2014 provenance, traceability and responsible claims, in context and in dialogue. A working delegation, personally reviewed. 11 to 16 October 2026.\u201D',
+        scenes:[
+          { num:'01', duration:'5s', vo:'The diamond trade begins long before the showroom.', ost:'Access the Source', subject:'Wide establishing of Kono source landscape', shot:'Wide establishing', movement:'Slow pan', composition:'Text-safe left third', transition:'Cut', rights:R },
+          { num:'02', duration:'6s', vo:'A selected international delegation examines sourcing at first hand.', ost:'A Working Delegation', subject:'Delegates observing a site orientation', shot:'Medium-wide', movement:'Slow dolly', composition:'Professional posture', transition:'Cut', rights:R },
+          { num:'03', duration:'7s', vo:'Provenance, traceability and responsible claims \u2014 in context and in dialogue.', ost:'Responsible Sourcing', subject:'Field evidence + stakeholder discussion', shot:'Medium', movement:'Locked-off', composition:'Documents / dialogue', transition:'Cut', rights:R },
+          { num:'04', duration:'7s', vo:'A working delegation, personally reviewed.', ost:'Sierra Leone \u00b7 11\u201316 Oct 2026', subject:'Round-table between delegates and stakeholders', shot:'Wide', movement:'Slow push-in', composition:'Peer group', transition:'Cut', rights:R },
+          { num:'05', duration:'5s', vo:'\u2014', ost:'Apply to Join the Delegation', ...E }
+        ]},
+      { id:'V5', name:'45-second testimonial', total:'45s', primary:'story', ratio:'9/16', primaryLabel:'9:16', isTestimonial:true,
+        voScript:'VO is the approved delegate quote only \u2014 do not script or invent. Structure: hook card \u2192 testimonial \u2192 supporting b-roll \u2192 CTA. Insert verbatim approved quote once cleared.',
+        scenes:[
+          { num:'01', duration:'4s', vo:'\u2014 (title only)', ost:'From a past delegate', subject:'Approved b-roll of delegation activity', shot:'Medium-wide', movement:'Slow pan', composition:'Establishing', transition:'Cut', rights:R },
+          { num:'02', duration:'18s', vo:'APPROVED DELEGATE TESTIMONIAL REQUIRED \u2014 verbatim, do not invent.', ost:'[Name, Role, Organisation]', subject:'Consented delegate testimonial portrait / interview', shot:'Interview medium close-up', movement:'Locked-off, subtle', composition:'Rule-of-thirds, room for lower-third', transition:'Cut', rights:'Signed testimonial + model release required' },
+          { num:'03', duration:'12s', vo:'(quote continues over b-roll)', ost:'\u2014', subject:'Supporting b-roll: meetings, field observation', shot:'Medium', movement:'Handheld steady', composition:'Illustrative cutaways', transition:'Cross-dissolve', rights:R },
+          { num:'04', duration:'6s', vo:'(quote resolves)', ost:'A Working Delegation, Not a Tour', subject:'Delegate portrait or group, dignified', shot:'Medium', movement:'Locked-off', composition:'Confident', transition:'Cut', rights:R },
+          { num:'05', duration:'5s', vo:'\u2014', ost:'Apply to Join the Delegation', ...E }
+        ]},
+      { id:'V6', name:'60-second mission overview', total:'60s', primary:'wide', ratio:'16/9', primaryLabel:'16:9',
+        voScript:'\u201CThe Peace Diamond Trade Mission is a working delegation to Sierra Leone \u2014 the source of the diamond value chain. Over six days you examine extraction, provenance, traceability, trade and responsible claims, meeting the people and institutions behind them. Field observation. Structured meetings. Responsible-sourcing learning. Designed for diamond and jewellery professionals, the delegation is personally reviewed. 11 to 16 October 2026.\u201D',
+        scenes:[
+          { num:'01', duration:'6s', vo:'A working delegation to Sierra Leone \u2014 the source of the value chain.', ost:'Peace Diamond Trade Mission', subject:'Wide establishing of source landscape', shot:'Wide establishing', movement:'Slow pan', composition:'Grand, text-safe', transition:'Cut', rights:R },
+          { num:'02', duration:'9s', vo:'Examine extraction, provenance and traceability.', ost:'From Mine to Market', subject:'Extraction + provenance evidence in context', shot:'Wide + medium', movement:'Slow dolly', composition:'Honest, non-sensational', transition:'Cut', rights:R },
+          { num:'03', duration:'9s', vo:'Trade, and responsible claims \u2014 with the people and institutions behind them.', ost:'Responsible Sourcing', subject:'Institutional / trade dialogue', shot:'Medium', movement:'Locked-off', composition:'Credible', transition:'Cut', rights:R },
+          { num:'04', duration:'9s', vo:'Field observation. Structured meetings. Responsible-sourcing learning.', ost:'A Working Delegation', subject:'Briefing + round-table sequence', shot:'Medium-wide', movement:'Handheld steady', composition:'Professional activity', transition:'Cross-dissolve', rights:R },
+          { num:'05', duration:'8s', vo:'For diamond and jewellery professionals. Personally reviewed.', ost:'The People Behind Every Diamond', subject:'Consented portraits with roles', shot:'Portrait set', movement:'Locked-off', composition:'Dignified', transition:'Cut', rights:R },
+          { num:'06', duration:'9s', vo:'Sierra Leone. 11 to 16 October 2026.', ost:'Sierra Leone \u00b7 11\u201316 Oct 2026', subject:'Freetown or Kono establishing', shot:'Wide', movement:'Slow push-in', composition:'Sense of place', transition:'Cut', rights:R },
+          { num:'07', duration:'10s', vo:'\u2014', ost:'Apply to Join the Delegation', ...E }
+        ]},
+      { id:'V7', name:'90-second Peace Diamond story', total:'90s', primary:'wide', ratio:'16/9', primaryLabel:'16:9',
+        voScript:'\u201CEvery diamond has an origin \u2014 a place, and people. The Peace Diamond takes its name from a story that began at the source. On this mission you travel to Sierra Leone to understand that source in full: how diamonds are found, how provenance is established, how traceability is maintained, and how communities and institutions shape responsible trade. This is not a tour. It is a working delegation \u2014 field observation, structured meetings and honest dialogue, designed for professionals who want to understand the chain they operate in. Visit Peace Diamond Village. Meet the people behind every stone. Examine responsible sourcing in practice. A selected international delegation, personally reviewed. Sierra Leone, 11 to 16 October 2026.\u201D',
+        scenes:[
+          { num:'01', duration:'8s', vo:'Every diamond has an origin \u2014 a place, and people.', ost:'The Peace Diamond Story', subject:'Wide establishing, dawn over source landscape', shot:'Wide establishing', movement:'Slow pan', composition:'Cinematic, text-safe', transition:'Fade in', rights:R },
+          { num:'02', duration:'12s', vo:'The Peace Diamond takes its name from a story that began at the source.', ost:'Access the Source', subject:'Peace Diamond Village establishing (verify status)', shot:'Wide', movement:'Slow dolly', composition:'Environment first', transition:'Cut', rights:'Verify project status + permissions required' },
+          { num:'03', duration:'14s', vo:'Understand the source in full \u2014 how diamonds are found, how provenance is established.', ost:'From Mine to Market', subject:'Extraction + provenance sequence', shot:'Wide + detail', movement:'Mixed, controlled', composition:'Honest documentary', transition:'Cross-dissolve', rights:R },
+          { num:'04', duration:'12s', vo:'How traceability is maintained, and how communities shape responsible trade.', ost:'Responsible Sourcing', subject:'Traceability + community engagement', shot:'Medium', movement:'Handheld steady', composition:'Agency, not hardship', transition:'Cut', rights:R },
+          { num:'05', duration:'12s', vo:'Not a tour. A working delegation \u2014 field observation, structured meetings, honest dialogue.', ost:'A Working Delegation', subject:'Briefing + round-table sequence', shot:'Medium-wide', movement:'Handheld steady', composition:'Professional', transition:'Cut', rights:R },
+          { num:'06', duration:'12s', vo:'Meet the people behind every stone. Examine responsible sourcing in practice.', ost:'The People', subject:'Consented portraits with roles', shot:'Portrait set', movement:'Locked-off', composition:'Dignified, named where cleared', transition:'Cross-dissolve', rights:'Model release / permission required' },
+          { num:'07', duration:'10s', vo:'A selected international delegation, personally reviewed. Sierra Leone, this October.', ost:'Sierra Leone \u00b7 11\u201316 Oct 2026', subject:'Freetown / Kono establishing', shot:'Wide', movement:'Slow push-in', composition:'Sense of place', transition:'Cut', rights:R },
+          { num:'08', duration:'10s', vo:'\u2014', ost:'Apply to Join the Delegation', ...E }
+        ]},
+      { id:'V8', name:'15-second retargeting video', total:'15s', primary:'story', ratio:'9/16', primaryLabel:'9:16',
+        voScript:'\u201CStill considering the Peace Diamond Trade Mission? Applications are personally reviewed and places are limited. Sierra Leone, 11 to 16 October. Apply, or request the information pack.\u201D',
+        scenes:[
+          { num:'01', duration:'4s', vo:'Still considering the mission?', ost:'Access the Source', subject:'Recognisable hero shot from main film', shot:'Wide', movement:'Slow push-in', composition:'Familiar frame', transition:'Cut', rights:R },
+          { num:'02', duration:'4s', vo:'Applications are personally reviewed. Places are limited.', ost:'Personally reviewed', subject:'Round-table / briefing', shot:'Medium-wide', movement:'Locked-off', composition:'Professional', transition:'Cut', rights:R },
+          { num:'03', duration:'4s', vo:'Sierra Leone, 11 to 16 October.', ost:'Sierra Leone \u00b7 11\u201316 Oct 2026', subject:'Establishing of place', shot:'Wide', movement:'Slow pan', composition:'Sense of place', transition:'Cut', rights:R },
+          { num:'04', duration:'3s', vo:'\u2014', ost:'Apply or Request Information', ...E }
+        ]},
+      { id:'V9', name:'30-second cost & eligibility video', total:'30s', primary:'story', ratio:'9/16', primaryLabel:'9:16',
+        voScript:'\u201CThe Peace Diamond Trade Mission is a working delegation for diamond and jewellery professionals. The core mission fee is three thousand five hundred US dollars; international flights are arranged separately. Applications are personally reviewed \u2014 submission does not guarantee acceptance. Sierra Leone, 11 to 16 October 2026.\u201D',
+        scenes:[
+          { num:'01', duration:'5s', vo:'A working delegation for diamond and jewellery professionals.', ost:'Who it\u2019s for', subject:'Delegates in professional context', shot:'Medium-wide', movement:'Handheld steady', composition:'Professional', transition:'Cut', rights:R },
+          { num:'02', duration:'7s', vo:'The core mission fee is US$3,500. International flights arranged separately.', ost:'Core mission fee: US$3,500', subject:'Clean information card \u2014 no footage needed', shot:'Motion-graphic card', movement:'Subtle type animation', composition:'Ink panel, gold figure', transition:'Cut', rights:'No footage \u2014 graphic only' },
+          { num:'03', duration:'7s', vo:'Applications are personally reviewed.', ost:'Personally reviewed', subject:'Round-table review context', shot:'Medium', movement:'Locked-off', composition:'Credible', transition:'Cut', rights:R },
+          { num:'04', duration:'6s', vo:'Submission does not guarantee acceptance. Sierra Leone, this October.', ost:'11\u201316 October 2026', subject:'Establishing of place', shot:'Wide', movement:'Slow pan', composition:'Sense of place', transition:'Cut', rights:R },
+          { num:'05', duration:'5s', vo:'\u2014', ost:'Request Mission Information', ...E }
+        ]}
+    ];
+  }
+
+  build() {
+    const boards = this.defs().map(b => {
+      const scenes = b.scenes.map(s => {
+        const isEnd = !!s.end;
+        return {
+          ...s,
+          isEnd, isScene: !isEnd, kind: isEnd ? 'end' : 'scene',
+          orientation: b.primaryLabel,
+          crop: s.crop || 'Frame for reframing across formats',
+          lighting: 'Natural documentary',
+          cellStyle: { flex:'0 0 auto', width:'232px' },
+          endStyle: { position:'relative', width:'100%', aspectRatio:b.ratio, background:'#201D18', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'16px', overflow:'hidden' }
+        };
+      });
+      return {
+        ...b,
+        scenes,
+        label: b.id+' '+b.name,
+        subtitle: 'Burned-in captions \u00b7 Archivo 600 \u00b7 lower third',
+        isTestimonial: !!b.isTestimonial,
+        stripStyle: { display:'flex', gap:'16px', overflowX:'auto', paddingBottom:'14px', marginTop:'22px' }
+      };
+    });
+
+    const shotList = [], footageSet = new Map(), ostRegister = [];
+    boards.forEach(b => {
+      const texts = [];
+      b.scenes.forEach(s => {
+        if (s.ost) texts.push(s.ost);
+        if (s.isScene) {
+          shotList.push({ board:b.id+' '+b.total, num:s.num, duration:s.duration, shot:(s.shot||'')+' \u2014 '+(s.subject||''), movement:s.movement||'' });
+        }
+      });
+      ostRegister.push({ id:b.id, texts: texts.join('  \u2192  ') });
+    });
+
+    const footageBrief = [
+      { title:'Establishing \u2014 source environment', consent:'Location permit', desc:'Wide documentary views of an approved Sierra Leone diamond-source environment (e.g. Kono). Dawn / overcast preferred. Multiple slow pans and locked-offs for reframing.' },
+      { title:'Working delegation activity', consent:'Attendee consent', desc:'Delegates in structured field briefings, site orientations and note-taking. Show professional activity \u2014 notebooks, PPE, discussion. Avoid tourism poses and leisure.' },
+      { title:'Provenance & traceability detail', consent:'Consent if identifiable', desc:'Documents, records and traceability tools in context. Honest, non-sensational detail with room for captions.' },
+      { title:'Round-table / stakeholder dialogue', consent:'Attendee consent', desc:'Meetings between delegates and industry / institutional stakeholders. Balanced, credible framing.' },
+      { title:'Consented portraits', consent:'Model release', desc:'Chest-up portraits of people at the source and delegates, shown with dignity and agency. Name and role only where cleared.' },
+      { title:'Peace Diamond Village', consent:'Verify + permit', desc:'Establishing footage of Peace Diamond Village / Koyardu \u2014 confirm project status and secure permissions before capture.' },
+      { title:'Sense of place \u2014 Freetown / Kono', consent:'Location permit', desc:'Arrival and route context. Sense of place, not tourism iconography.' },
+      { title:'Testimonial interview', consent:'Signed release', desc:'Interview setup for an APPROVED delegate testimonial \u2014 do not invent. Locked-off medium close-up, room for lower-third, matching b-roll.' }
+    ];
+
+    const thumbs = [
+      { title:'YouTube thumbnail \u2014 Story', headline:'Where the diamond journey begins', subject:'Establishing documentary frame, Kono', crop:'Wide' },
+      { title:'YouTube thumbnail \u2014 Delegation', headline:'Not a tour. A working delegation.', subject:'Delegates in field briefing', crop:'Medium-wide' },
+      { title:'YouTube thumbnail \u2014 People', headline:'Meet the people at the source', subject:'Consented portrait with role', crop:'Chest-up' }
+    ];
+
+    const endFrames = [
+      { filename:'PD26_VID_ENDFRAME_1080X1920', box:[225,400], logo:'54px', title:'22px', meta:'10px', cta:'15px', foot:'9px' },
+      { filename:'PD26_VID_ENDFRAME_1080X1080', box:[300,300], logo:'50px', title:'21px', meta:'10px', cta:'15px', foot:'9px' },
+      { filename:'PD26_VID_ENDFRAME_1920X1080', box:[400,225], logo:'46px', title:'20px', meta:'10px', cta:'14px', foot:'8.5px' }
+    ].map(e => ({ ...e, boxStyle:{ position:'relative', width:e.box[0]+'px', height:e.box[1]+'px', background:'#201D18', overflow:'hidden', border:'1px solid #C9BEA6', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'18px', textAlign:'center' } }));
+
+    return { boards, shotList, shotCount: shotList.length, footageBrief, ostRegister, thumbs, endFrames };
+  }
+
+  renderVals() {
+    const mode = this.props.imageMode === 'Clean image-ready' ? 'clean' : this.state.mode;
+    const on = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'#C68F45',color:'#201D18'};
+    const off = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'transparent',color:'#9C927E'};
+    const built = this.build();
+    return {
+      ...built,
+      showLabels: mode !== 'clean',
+      previewBtnStyle: mode !== 'clean' ? on : off,
+      cleanBtnStyle: mode === 'clean' ? on : off,
+      setPreview: () => this.setState({ mode:'preview' }),
+      setClean: () => this.setState({ mode:'clean' })
+    };
+  }
+}
+</script>
+</body>
+</html>

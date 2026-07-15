@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#E4DDCD;}
+  a{color:#9C6E2E;text-decoration:none;}
+  a:hover{color:#C68F45;}
+</style>
+</helmet>
+<div style="background:#E4DDCD;font-family:'Archivo',sans-serif;color:#201D18;padding:0 0 100px;">
+
+  <div style="position:sticky;top:0;z-index:50;background:rgba(32,29,24,0.96);backdrop-filter:blur(6px);border-bottom:1px solid #4A4438;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="height:26px;width:auto;display:block;">
+      <span style="font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#E4DDCD;text-transform:uppercase;">Meta Carousels &mdash; 48 Editable Cards</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C927E;text-transform:uppercase;">Image state</span>
+      <div style="display:flex;border:1px solid #5A5344;overflow:hidden;">
+        <button onClick="{{ setPreview }}" style="{{ previewBtnStyle }}">Placeholder preview</button>
+        <button onClick="{{ setClean }}" style="{{ cleanBtnStyle }}">Clean image-ready</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1220px;margin:0 auto;padding:0 40px;">
+
+    <section style="margin-top:44px;">
+      <div style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.26em;color:#9C6E2E;text-transform:uppercase;">Meta carousel package &middot; PD26</div>
+      <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:46px;line-height:1.04;margin:18px 0 0;letter-spacing:-0.01em;">Peace Diamond Trade Mission &mdash;<br>Meta carousel templates</h1>
+      <p style="font-size:15px;line-height:1.55;color:#4B463C;max-width:700px;margin:18px 0 0;">Three narrative carousels &times; 8 cards &times; two formats (1080&times;1080 and 1080&times;1350) = 48 editable cards. Each carousel opens on a cover, builds an argument card by card, and closes on a single CTA. Toggle <b>Clean image-ready</b> to strip placeholder labels. Organised and managed exclusively by Empower Africa &mdash; no Rapaport references, no sourced photography.</p>
+    </section>
+
+    <!-- CONTACT SHEETS -->
+    <sc-for list="{{ carousels }}" as="car" hint-placeholder-count="3">
+      <section data-screen-label="{{ car.label }}" style="margin-top:58px;">
+        <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+          <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">{{ car.id }}</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;letter-spacing:-0.01em;">{{ car.name }}</h2>
+          <span style="margin-left:auto;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#4B463C;text-transform:uppercase;">8 cards &middot; {{ car.cta }}</span>
+        </div>
+
+        <sc-for list="{{ car.formats }}" as="fm" hint-placeholder-count="2">
+          <div style="margin-top:22px;">
+            <div style="font:600 10px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#6B6456;text-transform:uppercase;margin-bottom:12px;">{{ fm.dims }} &middot; {{ fm.ratio }}</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px 16px;">
+              <sc-for list="{{ fm.cards }}" as="cd" hint-placeholder-count="8">
+                <div>
+                  <div style="{{ cd.boxStyle }}">
+                    <div style="{{ cd.scaleStyle }}">
+                      <dc-import name="CarouselCard" kind="{{ cd.kind }}" format="{{ cd.format }}" show-labels="{{ showLabels }}" kicker="{{ cd.kicker }}" title="{{ cd.title }}" sub="{{ cd.sub }}" cta="{{ cd.cta }}" pager="{{ cd.pager }}" subject="{{ cd.subject }}" orientation="{{ cd.orientation }}" crop="{{ cd.crop }}" lighting="{{ cd.lighting }}" composition="{{ cd.composition }}" rights="{{ cd.rights }}" style="{{ cd.mountStyle }}" hint-size="100%,100%"></dc-import>
+                    </div>
+                  </div>
+                  <div style="font:400 9.5px/1.3 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">{{ cd.filename }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+
+    <!-- CARD-ORDER GUIDE -->
+    <section data-screen-label="Card-order guide" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Card-order guide</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;">
+        <sc-for list="{{ carousels }}" as="car" hint-placeholder-count="3">
+          <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:20px;">
+            <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C6E2E;text-transform:uppercase;">{{ car.id }} &middot; {{ car.name }}</div>
+            <div style="display:flex;flex-direction:column;gap:2px;margin-top:14px;">
+              <sc-for list="{{ car.order }}" as="o" hint-placeholder-count="8">
+                <div style="display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #DED4BF;">
+                  <span style="font:600 11px 'IBM Plex Mono',monospace;color:#C68F45;min-width:20px;">{{ o.n }}</span>
+                  <span style="font-size:12.5px;color:#3B372F;line-height:1.35;">{{ o.t }}</span>
+                  <span style="margin-left:auto;font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#8F846E;text-transform:uppercase;">{{ o.k }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- CAPTION + ALT-TEXT -->
+    <section data-screen-label="Captions & alt-text" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Caption recommendations &amp; alt-text</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:24px;">
+        <sc-for list="{{ carousels }}" as="car" hint-placeholder-count="3">
+          <div style="border:1px solid #C9BEA6;background:#EFE9DB;padding:20px 22px;">
+            <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C6E2E;text-transform:uppercase;">{{ car.id }} &middot; {{ car.name }}</div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin-top:14px;font-size:13px;line-height:1.5;">
+              <span style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#8F846E;text-transform:uppercase;padding-top:2px;">Caption</span><span style="color:#3B372F;">{{ car.caption }}</span>
+              <span style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#8F846E;text-transform:uppercase;padding-top:2px;">Alt-text</span><span style="color:#3B372F;font-family:'IBM Plex Mono',monospace;font-size:12px;">{{ car.alt }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:12px;background:#201D18;color:#EDE7D9;padding:16px 20px;font-size:12.5px;line-height:1.55;"><span style="color:#C68F45;font-weight:600;">Alt-text template &mdash;</span> &ldquo;[Card subject] for the Peace Diamond Trade Mission to Sierra Leone, 11&ndash;16 October 2026, organised by Empower Africa.&rdquo; Keep factual and literal; describe what the approved photograph shows, not intent. No unverified claims, no named individuals without consent.</div>
+    </section>
+
+    <!-- IMAGE REQUIREMENT LIST + FILENAME REGISTER -->
+    <section data-screen-label="Image requirements" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Image requirement list</h2>
+        <span style="margin-left:auto;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">One brief per image card &middot; consent flagged</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;">
+        <sc-for list="{{ imageBriefs }}" as="b" hint-placeholder-count="12">
+          <div style="border:1px solid #C9BEA6;border-left:3px solid #C68F45;background:#EFE9DB;padding:16px 18px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+              <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#9C6E2E;text-transform:uppercase;">{{ b.ref }}</div>
+              <div style="{{ b.consentStyle }}">{{ b.consent }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font:400 11.5px/1.4 'IBM Plex Mono',monospace;color:#514B40;margin-top:12px;">
+              <span style="color:#9C6E2E;">Subject</span><span>{{ b.subject }}</span>
+              <span style="color:#9C6E2E;">Context</span><span>{{ b.orientation }}</span>
+              <span style="color:#9C6E2E;">Comp.</span><span>{{ b.composition }}</span>
+              <span style="color:#9C6E2E;">Crop</span><span>{{ b.crop }}</span>
+              <span style="color:#9C6E2E;">Treat.</span><span>{{ b.lighting }}</span>
+              <span style="color:#9C6E2E;">Rights</span><span>{{ b.rights }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- FILENAME REGISTER -->
+    <section data-screen-label="Filename register" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Filename register</h2>
+        <span style="margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#4B463C;text-transform:uppercase;">48 cards &middot; status: planned</span>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:2.2fr 1.4fr 0.7fr 1fr 0.9fr;background:#201D18;color:#EDE7D9;font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;">
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Filename</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Carousel</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Card</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Size</div>
+          <div style="padding:11px 14px;">Type</div>
+        </div>
+        <sc-for list="{{ allCards }}" as="cd" hint-placeholder-count="16">
+          <div style="display:grid;grid-template-columns:2.2fr 1.4fr 0.7fr 1fr 0.9fr;border-top:1px solid #D8CFBB;font-size:11px;">
+            <div style="padding:8px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#9C6E2E;">{{ cd.filename }}</div>
+            <div style="padding:8px 14px;border-right:1px solid #C9BEA6;">{{ cd.carName }}</div>
+            <div style="padding:8px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#4B463C;">{{ cd.pager }}</div>
+            <div style="padding:8px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#4B463C;">{{ cd.dims }}</div>
+            <div style="padding:8px 14px;font-family:'IBM Plex Mono',monospace;color:#6B6456;text-transform:capitalize;">{{ cd.kind }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <footer style="margin-top:70px;border-top:1px solid #C9BEA6;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="assets/peace-diamond-logo.png" style="width:28px;height:auto;"><div><div style="font-family:'Newsreader',serif;font-size:15px;">Peace Diamond Trade Mission</div><div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-top:3px;">Organised and managed by Empower Africa</div></div></div>
+      <div style="font:400 11px 'IBM Plex Mono',monospace;color:#8F846E;text-align:right;line-height:1.6;">Meta carousel package v1 &middot; 48 cards<br>Brand colour &amp; Empower Africa logo shown as placeholders &mdash; confirm from brand kit</div>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;imageMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Placeholder preview&quot;,&quot;Clean image-ready&quot;],&quot;default&quot;:&quot;Placeholder preview&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { mode: 'preview' };
+
+  defs() {
+    // kind: cover | statement | image | cta ; each card: {kind,kicker,title,sub, + image brief if image}
+    return [
+      { id:'C1', name:'Experience the Source', short:'EXPERIENCE', cta:'Apply to Join the Delegation',
+        caption:'Experience the source. A selected international working delegation to Sierra Leone, 11\u201316 October 2026 \u2014 engaging with the earliest stage of the diamond value chain. Applications are personally reviewed. Organised and managed by Empower Africa.',
+        alt:'Peace Diamond Trade Mission carousel introducing source-level engagement in Sierra Leone.',
+        cards:[
+          { kind:'cover', kicker:'Experience the Source', title:'Access the source.', sub:'Sierra Leone \u00b7 11\u201316 October 2026' },
+          { kind:'statement', kicker:'01', title:'Sierra Leone', sub:'11\u201316 October 2026 \u2014 a working delegation to the source.' },
+          { kind:'image', title:'Engage with the earliest stage of the value chain',
+            subject:'Approved wide documentary view of a Sierra Leone diamond-source environment', context:'Kono District source environment', composition:'Environmental context, space above for title', crop:'Wide, 4:5 or 1:1', lighting:'Natural documentary light', rights:'Approved campaign-use image required', consent:'No identifiable people' },
+          { kind:'image', title:'Learn with source communities',
+            subject:'Community engagement showing agency and participation', context:'Source community setting', composition:'Small group in active exchange, dignified', crop:'Medium-wide', lighting:'Natural documentary light', rights:'Written community permission required', consent:'Consent required' },
+          { kind:'image', title:'Examine provenance and traceability in context',
+            subject:'Field evidence of provenance \u2014 documents, records or traceability tools', context:'Working / institutional setting', composition:'Detail with room for caption', crop:'Medium', lighting:'Available light, honest', rights:'Approved campaign-use image required', consent:'Consent if people identifiable' },
+          { kind:'image', title:'Visit Peace Diamond Village',
+            subject:'Establishing view of Peace Diamond Village / Koyardu (verify project status)', context:'Peace Diamond Village', composition:'Establishing wide, environment first', crop:'Wide', lighting:'Golden-hour or overcast', rights:'Verify project status and obtain permission', consent:'Consent if people identifiable' },
+          { kind:'image', title:'Participate in professional dialogue',
+            subject:'Structured professional discussion between delegates and stakeholders', context:'Meeting / round-table', composition:'Three to five people in active discussion, space above for title', crop:'Medium, portrait-friendly', lighting:'Natural documentary light', rights:'Written campaign-use permission required', consent:'Consent required' },
+          { kind:'cta', title:'Apply to join the delegation.', sub:'Applications are personally reviewed.', cta:'Apply to Join the Delegation' }
+        ]},
+      { id:'C2', name:'From Mine to Market', short:'MINE2MKT', cta:'Request Mission Information',
+        caption:'From mine to market. Follow the diamond value chain \u2014 extraction, provenance, traceability, trade, manufacturing, retail and responsible claims \u2014 on the Peace Diamond Trade Mission to Sierra Leone, 11\u201316 October 2026. Organised and managed by Empower Africa.',
+        alt:'Peace Diamond Trade Mission carousel outlining the diamond value chain from mine to market.',
+        cards:[
+          { kind:'cover', kicker:'From Mine to Market', title:'The full value chain.', sub:'Sierra Leone \u00b7 11\u201316 October 2026' },
+          { kind:'image', title:'Extraction',
+            subject:'Artisanal extraction environment, honest and non-sensational', context:'Kono source site', composition:'Work in context, no spectacle', crop:'Wide', lighting:'Hard daylight, honest', rights:'Site and worker consent required', consent:'Consent required' },
+          { kind:'statement', kicker:'02', title:'Provenance', sub:'Where a diamond comes from \u2014 and how that origin is established.' },
+          { kind:'statement', kicker:'03', title:'Traceability', sub:'The records and checks that follow a stone along the chain.' },
+          { kind:'image', title:'Trade',
+            subject:'Professional trading / evaluation context', context:'Trade or evaluation setting', composition:'Focused activity, room for title', crop:'Medium', lighting:'Available interior light', rights:'Approved campaign-use image required', consent:'Consent if people identifiable' },
+          { kind:'statement', kicker:'05', title:'Manufacturing & retail', sub:'From rough to finished goods and the point of sale.' },
+          { kind:'statement', kicker:'06', title:'Trust & responsible claims', sub:'Substantiating what the industry says about its diamonds.' },
+          { kind:'cta', title:'See the full journey.', sub:'Request the mission information pack.', cta:'Request Mission Information' }
+        ]},
+      { id:'C3', name:'A Working Delegation, Not a Tour', short:'WORKINGDEL', cta:'Apply to Join the Delegation',
+        caption:'Not a tour. A working delegation. Designed for diamond and jewellery professionals \u2014 field observation, responsible-sourcing learning and structured peer dialogue in Sierra Leone, 11\u201316 October 2026. Applications are personally reviewed; submission does not guarantee acceptance. Organised and managed by Empower Africa.',
+        alt:'Peace Diamond Trade Mission carousel describing a professional working delegation, not a tour.',
+        cards:[
+          { kind:'cover', kicker:'A Working Delegation', title:'Not a tour. A working delegation.', sub:'Sierra Leone \u00b7 11\u201316 October 2026' },
+          { kind:'statement', kicker:'01', title:'Designed for diamond and jewellery professionals', sub:'A relevant, international peer group.' },
+          { kind:'image', title:'Field observation',
+            subject:'Delegates observing a site orientation, professional posture', context:'Field / site orientation', composition:'Visible professional activity, space above for title', crop:'Medium-wide', lighting:'Executive documentary', rights:'Attendee consent required', consent:'Consent required' },
+          { kind:'image', title:'Responsible-sourcing learning',
+            subject:'Delegates in a structured field briefing with notebooks or materials', context:'Briefing setting', composition:'Notebooks, PPE or discussion \u2014 avoid tourism poses', crop:'Medium', lighting:'Executive documentary', rights:'Attendee consent required', consent:'Consent required' },
+          { kind:'image', title:'Structured meetings & peer dialogue',
+            subject:'Round-table meeting between delegates and stakeholders', context:'Meeting room / institutional', composition:'Peer discussion, balanced and credible', crop:'Medium-wide', lighting:'Interior available light', rights:'Attendee consent required', consent:'Consent required' },
+          { kind:'statement', kicker:'06', title:'Applications are personally reviewed', sub:'To build a relevant, professional delegation.' },
+          { kind:'statement', kicker:'07', title:'Submission does not guarantee acceptance', sub:'Places are limited and reviewed individually.' },
+          { kind:'cta', title:'Apply to join the delegation.', sub:'Applications are personally reviewed.', cta:'Apply to Join the Delegation' }
+        ]}
+    ];
+  }
+
+  build() {
+    const S = 0.2148;
+    const formats = [
+      { key:'square', w:1080, h:1080, ratio:'1:1', dims:'1080\u00d71080' },
+      { key:'tall', w:1080, h:1350, ratio:'4:5', dims:'1080\u00d71350' }
+    ];
+    const carousels = [], allCards = [], imageBriefs = [];
+    this.defs().forEach(car => {
+      const order = car.cards.map((cd,i) => ({ n:i+1, t: cd.title, k: cd.kind }));
+      const fmtList = formats.map(f => {
+        const cards = car.cards.map((cd,i) => {
+          const num = String(i+1).padStart(2,'0');
+          const dispW = Math.round(f.w*S), dispH = Math.round(f.h*S);
+          const rec = {
+            ...cd,
+            format: f.key, dims: f.dims, ratio: f.ratio,
+            carName: car.name,
+            pager: (i+1)+' / 8',
+            filename: 'PD26_'+car.id+'_CARD'+num+'_META_'+f.w+'X'+f.h,
+            orientation: cd.context || (f.key==='tall'?'Portrait 4:5':'Square 1:1'),
+            boxStyle: { position:'relative', width:dispW+'px', height:dispH+'px', overflow:'hidden', border:'1px solid #C9BEA6', background:'#201D18' },
+            scaleStyle: { position:'absolute', top:0, left:0, width:f.w+'px', height:f.h+'px', transform:'scale('+S+')', transformOrigin:'top left' },
+            mountStyle: { width:'100%', height:'100%', display:'block' }
+          };
+          allCards.push(rec);
+          return rec;
+        });
+        return { ...f, cards };
+      });
+      // image briefs from square set only (dedupe)
+      fmtList[0].cards.forEach((cd,i) => {
+        if (cd.kind === 'image') {
+          imageBriefs.push({
+            ref: car.id+' \u00b7 Card '+String(i+1).padStart(2,'0'),
+            subject: cd.subject, orientation: cd.context, composition: cd.composition,
+            crop: cd.crop, lighting: cd.lighting, rights: cd.rights,
+            consent: cd.consent || 'Consent if identifiable',
+            consentStyle: /required/i.test(cd.consent||'') ? {font:"600 8px 'IBM Plex Mono',monospace",letterSpacing:'.08em',color:'#A8443A',textTransform:'uppercase',border:'1px solid #C29A93',padding:'3px 7px',whiteSpace:'nowrap'} : {font:"600 8px 'IBM Plex Mono',monospace",letterSpacing:'.08em',color:'#4E7A5E',textTransform:'uppercase',border:'1px solid #A9C0AE',padding:'3px 7px',whiteSpace:'nowrap'}
+          });
+        }
+      });
+      carousels.push({ ...car, label: car.id+' '+car.name, formats: fmtList, order });
+    });
+    return { carousels, allCards, imageBriefs };
+  }
+
+  renderVals() {
+    const mode = this.props.imageMode === 'Clean image-ready' ? 'clean' : this.state.mode;
+    const on = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'#C68F45',color:'#201D18'};
+    const off = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'transparent',color:'#9C927E'};
+    const { carousels, allCards, imageBriefs } = this.build();
+    return {
+      carousels, allCards, imageBriefs,
+      showLabels: mode !== 'clean',
+      previewBtnStyle: mode !== 'clean' ? on : off,
+      cleanBtnStyle: mode === 'clean' ? on : off,
+      setPreview: () => this.setState({ mode:'preview' }),
+      setClean: () => this.setState({ mode:'clean' })
+    };
+  }
+}
+</script>
+</body>
+</html>

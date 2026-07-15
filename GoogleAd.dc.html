@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+</helmet>
+<div style="{{ rootStyle }}">
+
+  <!-- image / video pane -->
+  <sc-if value="{{ hasImage }}" hint-placeholder-val="{{ true }}">
+    <div style="{{ paneStyle }}">
+      <dc-import name="ImagePlaceholder" image="{{ image }}" variant="compact" chip-top="true" show-labels="{{ showLabels }}" ratio-label="{{ ratioLabel }}" subject="{{ subject }}" orientation="{{ orientation }}" crop="{{ crop }}" lighting="{{ lighting }}" composition="{{ composition }}" rights="{{ rights }}" style="{{ imgStyle }}" hint-size="100%,100%"></dc-import>
+      <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+        <div style="{{ playStyle }}"><span style="{{ playTriangle }}"></span></div>
+      </sc-if>
+      <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+        <div style="{{ videoTagStyle }}">{{ videoTag }}</div>
+      </sc-if>
+      <sc-if value="{{ imgScrim }}" hint-placeholder-val="{{ true }}">
+        <div style="{{ scrimStyle }}"></div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- content pane -->
+  <div style="{{ contentStyle }}">
+    <div style="{{ lockupStyle }}">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="{{ logoStyle }}">
+      <span style="{{ missionStyle }}">Peace Diamond Trade Mission</span>
+    </div>
+
+    <div style="{{ headlineBlockStyle }}">
+      <div style="{{ headlineStyle }}">{{ headline }}</div>
+      <div style="{{ priceStyle }}">{{ priceMain }}</div>
+      <div style="{{ priceSubStyle }}">{{ priceSub }}</div>
+      <div style="{{ metaStyle }}">Sierra Leone &nbsp;&middot;&nbsp; 11&ndash;16 October 2026</div>
+    </div>
+
+    <div style="{{ footStyle }}">
+      <span style="{{ ctaStyle }}">{{ cta }} &nbsp;&rarr;</span>
+      <span style="{{ organiserStyle }}">Organised and managed by Empower Africa</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:260},&quot;format&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;link&quot;,&quot;square&quot;,&quot;portrait&quot;,&quot;wide&quot;],&quot;default&quot;:&quot;wide&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;doc&quot;,&quot;info&quot;,&quot;video&quot;,&quot;endframe&quot;,&quot;price&quot;],&quot;default&quot;:&quot;doc&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;image&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;headline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Access the source.&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;cta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Apply to Join the Delegation&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;videoTag&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;VIDEO PLACEHOLDER&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;subject&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;orientation&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;crop&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;lighting&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;composition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;rights&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const fmt = p.format || 'wide';   // link(1200x628) square(1200x1200) portrait(960x1200) wide(1920x1080)
+    const mode = p.mode || 'doc';     // doc | info | video | endframe | price
+    const show = p.showLabels ?? true;
+
+    const dims = { link:[1200,628], square:[1200,1200], portrait:[960,1200], wide:[1920,1080] }[fmt];
+    const W = dims[0], H = dims[1];
+
+    const ink='#201D18', gold='#C68F45', cream='#F6F2E9', dim='#C9BEA6';
+    const isVideo = mode==='video';
+    const isEnd = mode==='endframe';
+    const isInfo = mode==='info' || mode==='price';
+    const isPrice = mode==='price';
+    const hasImage = !isEnd && !isInfo;   // doc + video show image pane
+    const split = isInfo;                 // info: image accent + panel? -> no image, full panel
+
+    // scale headline by area
+    const big = Math.round(Math.min(W,H) * (fmt==='wide'?0.075:0.11));
+    const side = Math.round(Math.min(W,H)*0.075);
+
+    // layout geometry
+    let paneStyle={}, contentStyle={}, imgScrim=false;
+    if (hasImage) {
+      // documentary/video: full-bleed image, content overlaid bottom
+      paneStyle = { position:'absolute', inset:0 };
+      imgScrim = true;
+      contentStyle = { position:'absolute', left:side+'px', right:side+'px', bottom:side+'px', top:side+'px', display:'flex', flexDirection:'column', justifyContent:'space-between', zIndex:3 };
+    } else {
+      // info / endframe / price: ink panel, centered content, subtle texture
+      paneStyle = { display:'none' };
+      contentStyle = { position:'absolute', left:side+'px', right:side+'px', top:side+'px', bottom:side+'px', display:'flex', flexDirection:'column', justifyContent:'space-between', zIndex:3 };
+    }
+
+    const headlineBlockStyle = isEnd
+      ? { display:'flex', flexDirection:'column', alignItems:'center', textAlign:'center', gap:'0', margin:'auto 0' }
+      : { marginTop: hasImage ? 'auto' : '0', marginBottom: hasImage ? '0' : 'auto', display:'flex', flexDirection:'column', justifyContent:'center', flex: hasImage ? 'none':'1' };
+
+    return {
+      showLabels: show,
+      hasImage, isVideo, imgScrim,
+      image: p.image || '',
+      ratioLabel: fmt==='link'?'1200\u00d7628':fmt==='square'?'1200\u00d71200':fmt==='portrait'?'960\u00d71200':'1920\u00d71080',
+      subject:p.subject, orientation:p.orientation, crop:p.crop, lighting:p.lighting, composition:p.composition, rights:p.rights,
+      headline: p.headline || '',
+      cta: p.cta || 'Apply to Join the Delegation',
+      videoTag: p.videoTag || 'VIDEO PLACEHOLDER',
+      priceMain: isPrice ? 'US$3,500' : '',
+      priceSub: isPrice ? 'Core mission fee \u00b7 international flights arranged separately' : '',
+
+      rootStyle: { position:'relative', width:W+'px', height:H+'px', background:ink, overflow:'hidden', fontFamily:"Archivo, sans-serif" },
+      imgStyle: { position:'absolute', inset:0 },
+      scrimStyle: { position:'absolute', left:0,right:0,bottom:0, height:'72%', background:'linear-gradient(to top, rgba(18,16,13,0.95) 26%, rgba(18,16,13,0.5) 60%, rgba(18,16,13,0))', pointerEvents:'none' },
+      playStyle: { position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:'110px', height:'110px', borderRadius:'50%', border:'2px solid rgba(246,242,233,0.85)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:2, background:'rgba(18,16,13,0.35)' },
+      playTriangle: { width:0, height:0, borderTop:'20px solid transparent', borderBottom:'20px solid transparent', borderLeft:'32px solid rgba(246,242,233,0.92)', marginLeft:'8px' },
+      videoTagStyle: { position:'absolute', bottom:'20px', right:'20px', font:"600 20px/1 'IBM Plex Mono',monospace", letterSpacing:'.16em', color:gold, textTransform:'uppercase', zIndex:3 },
+
+      paneStyle, contentStyle,
+
+      lockupStyle: { display:'flex', alignItems:'center', gap:'14px', justifyContent: isEnd?'center':'flex-start' },
+      logoStyle: { width:(fmt==='wide'?'56px':'52px'), height:'auto', display:'block' },
+      missionStyle: { font:"600 "+(fmt==='wide'?20:22)+"px/1 'IBM Plex Mono', monospace", letterSpacing:'.14em', color:cream, textTransform:'uppercase' },
+
+      headlineBlockStyle,
+      headlineStyle: { fontFamily:"Newsreader, serif", fontWeight:400, fontSize:big+'px', lineHeight:'1.02', letterSpacing:'-0.01em', color:cream, textWrap:'balance', margin:0, display: p.headline?'block':'none' },
+      priceStyle: { fontFamily:"Newsreader, serif", fontWeight:400, fontSize:(big*1.35)+'px', lineHeight:'1', color:gold, margin:'6px 0 0', display: isPrice?'block':'none' },
+      priceSubStyle: { font:"500 "+(fmt==='wide'?22:26)+"px/1.4 'IBM Plex Mono',monospace", letterSpacing:'.04em', color:dim, textTransform:'uppercase', marginTop:'18px', maxWidth:'90%', display: isPrice?'block':'none' },
+      metaStyle: { font:"500 "+(fmt==='wide'?22:26)+"px/1.3 'IBM Plex Mono', monospace", letterSpacing:'.06em', color:dim, textTransform:'uppercase', marginTop: isEnd?'22px':'22px' },
+
+      footStyle: { display:'flex', alignItems:'flex-end', justifyContent: isEnd?'center':'space-between', gap:'20px', flexDirection: isEnd?'column':'row' },
+      ctaStyle: { font:"700 "+(fmt==='wide'?28:32)+"px/1 Archivo, sans-serif", color:gold, letterSpacing:'.01em', borderBottom:'3px solid '+gold, paddingBottom:'9px' },
+      organiserStyle: { font:"500 "+(fmt==='wide'?17:19)+"px/1.4 'IBM Plex Mono', monospace", letterSpacing:'.1em', color:'#8F846E', textTransform:'uppercase', textAlign: isEnd?'center':'right' }
+    };
+  }
+}
+</script>
+</body>
+</html>

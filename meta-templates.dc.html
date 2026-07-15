@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#E4DDCD;}
+  a{color:#9C6E2E;text-decoration:none;}
+  a:hover{color:#C68F45;}
+</style>
+</helmet>
+<div style="background:#E4DDCD;font-family:'Archivo',sans-serif;color:#201D18;padding:0 0 100px;">
+
+  <div style="position:sticky;top:0;z-index:50;background:rgba(32,29,24,0.96);backdrop-filter:blur(6px);border-bottom:1px solid #4A4438;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="height:26px;width:auto;display:block;">
+      <span style="font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#E4DDCD;text-transform:uppercase;">Meta Static Templates &mdash; 36 Editable Artboards</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C927E;text-transform:uppercase;">Image state</span>
+      <div style="display:flex;border:1px solid #5A5344;overflow:hidden;">
+        <button onClick="{{ setPreview }}" style="{{ previewBtnStyle }}">Placeholder preview</button>
+        <button onClick="{{ setClean }}" style="{{ cleanBtnStyle }}">Clean image-ready</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1180px;margin:0 auto;padding:0 40px;">
+
+    <section style="margin-top:44px;">
+      <div style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.26em;color:#9C6E2E;text-transform:uppercase;">Meta static-ad package &middot; PD26</div>
+      <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:46px;line-height:1.04;margin:18px 0 0;letter-spacing:-0.01em;">Peace Diamond Trade Mission &mdash;<br>Meta static templates</h1>
+      <p style="font-size:15px;line-height:1.55;color:#4B463C;max-width:680px;margin:18px 0 0;">Six concepts &times; two versions (A headline-led, B message-led) &times; three formats = 36 editable artboards. Every frame carries a labelled image brief; toggle <b>Clean image-ready</b> to strip the labels for hand-off. Organised and managed exclusively by Empower Africa &mdash; no Rapaport references, no sourced photography.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;">
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">1080&times;1080 &middot; 1:1</span>
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">1080&times;1350 &middot; 4:5</span>
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">1080&times;1920 &middot; 9:16</span>
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">Safe zones protected</span>
+      </div>
+    </section>
+
+    <!-- CONTACT SHEET -->
+    <sc-for list="{{ concepts }}" as="c" hint-placeholder-count="6">
+      <section data-screen-label="{{ c.label }}" style="margin-top:56px;">
+        <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+          <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">{{ c.id }}</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;letter-spacing:-0.01em;">{{ c.name }}</h2>
+          <span style="margin-left:auto;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#4B463C;text-transform:uppercase;">CTA &middot; {{ c.cta }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px;margin-top:26px;">
+          <sc-for list="{{ c.items }}" as="it" hint-placeholder-count="6">
+            <div>
+              <div style="font:600 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#6B6456;text-transform:uppercase;margin-bottom:8px;">{{ it.versionLabel }} &middot; {{ it.ratio }}</div>
+              <div style="{{ it.boxStyle }}">
+                <div style="{{ it.scaleStyle }}">
+                  <dc-import name="MetaAd" image="{{ it.image }}" format="{{ it.format }}" version="{{ it.version }}" show-labels="{{ showLabels }}" concept="{{ it.concept }}" headline="{{ it.headline }}" supporting="{{ it.supporting }}" cta="{{ it.cta }}" subject="{{ it.subject }}" orientation="{{ it.orientation }}" crop="{{ it.crop }}" lighting="{{ it.lighting }}" composition="{{ it.composition }}" rights="{{ it.rights }}" style="{{ it.mountStyle }}" hint-size="100%,100%"></dc-import>
+                </div>
+              </div>
+              <div style="font:400 10px/1.3 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:8px;">{{ it.filename }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+
+    <!-- COPY-TO-TEMPLATE MAPPING -->
+    <section data-screen-label="Copy mapping" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Copy-to-template mapping</h2>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:0.5fr 1.2fr 1.4fr 1.7fr 1.1fr;background:#201D18;color:#EDE7D9;font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;">
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">ID</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Concept</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">A &mdash; Headline</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">B &mdash; Supporting message</div>
+          <div style="padding:11px 14px;">CTA</div>
+        </div>
+        <sc-for list="{{ concepts }}" as="c" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:0.5fr 1.2fr 1.4fr 1.7fr 1.1fr;border-top:1px solid #D8CFBB;font-size:12px;">
+            <div style="padding:11px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#9C6E2E;">{{ c.id }}</div>
+            <div style="padding:11px 14px;border-right:1px solid #C9BEA6;font-weight:600;">{{ c.name }}</div>
+            <div style="padding:11px 14px;border-right:1px solid #C9BEA6;">{{ c.headline }}</div>
+            <div style="padding:11px 14px;border-right:1px solid #C9BEA6;color:#4B463C;">{{ c.supporting }}</div>
+            <div style="padding:11px 14px;font-size:11px;">{{ c.cta }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:12px;background:#EFE9DB;border:1px solid #C9BEA6;padding:14px 18px;font-size:12px;color:#4B463C;line-height:1.5;">Fixed hierarchy on every artboard: <b>1</b> campaign headline &middot; <b>2</b> Peace Diamond Trade Mission &middot; <b>3</b> Sierra Leone &middot; <b>4</b> 11&ndash;16 October 2026 &middot; <b>5</b> organised and managed by Empower Africa &middot; <b>6</b> CTA. Dates shown for internal build &mdash; publish only after recorded sign-off.</div>
+    </section>
+
+    <!-- IMAGE BRIEFS -->
+    <section data-screen-label="Image briefs" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Placeholder image brief &mdash; per concept</h2>
+        <span style="margin-left:auto;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">Applies to all six designs in the concept &middot; orientation matches each format</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;">
+        <sc-for list="{{ concepts }}" as="c" hint-placeholder-count="6">
+          <div style="border:1px solid #C9BEA6;border-left:3px solid #C68F45;background:#EFE9DB;padding:18px 20px;">
+            <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C6E2E;text-transform:uppercase;">{{ c.id }} &middot; {{ c.name }}</div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font:400 11.5px/1.4 'IBM Plex Mono',monospace;color:#514B40;margin-top:12px;">
+              <span style="color:#9C6E2E;">Subject</span><span>{{ c.subject }}</span>
+              <span style="color:#9C6E2E;">Orient.</span><span>{{ c.orientation }}</span>
+              <span style="color:#9C6E2E;">Crop</span><span>{{ c.crop }}</span>
+              <span style="color:#9C6E2E;">Treat.</span><span>{{ c.lighting }}</span>
+              <span style="color:#9C6E2E;">Comp.</span><span>{{ c.composition }}</span>
+              <span style="color:#9C6E2E;">Rights</span><span>{{ c.rights }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ASSET REGISTER + FILENAME REGISTER -->
+    <section data-screen-label="Asset register" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Asset &amp; filename register</h2>
+        <span style="margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#4B463C;text-transform:uppercase;">36 assets &middot; status: planned</span>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 0.9fr;background:#201D18;color:#EDE7D9;font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;">
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Filename</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Concept</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Version</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Size</div>
+          <div style="padding:11px 14px;">Status</div>
+        </div>
+        <sc-for list="{{ allItems }}" as="it" hint-placeholder-count="12">
+          <div style="display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 0.9fr;border-top:1px solid #D8CFBB;font-size:11.5px;">
+            <div style="padding:9px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#9C6E2E;">{{ it.filename }}</div>
+            <div style="padding:9px 14px;border-right:1px solid #C9BEA6;">{{ it.name }}</div>
+            <div style="padding:9px 14px;border-right:1px solid #C9BEA6;color:#4B463C;">{{ it.versionShort }}</div>
+            <div style="padding:9px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#4B463C;">{{ it.dims }}</div>
+            <div style="padding:9px 14px;font-family:'IBM Plex Mono',monospace;color:#6B6456;">Planned</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <footer style="margin-top:70px;border-top:1px solid #C9BEA6;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="assets/peace-diamond-logo.png" style="width:28px;height:auto;"><div><div style="font-family:'Newsreader',serif;font-size:15px;">Peace Diamond Trade Mission</div><div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-top:3px;">Organised and managed by Empower Africa</div></div></div>
+      <div style="font:400 11px 'IBM Plex Mono',monospace;color:#8F846E;text-align:right;line-height:1.6;">Meta static package v1 &middot; 36 templates<br>Brand colour &amp; Empower Africa logo shown as placeholders &mdash; confirm from brand kit</div>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;imageMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Placeholder preview&quot;,&quot;Clean image-ready&quot;],&quot;default&quot;:&quot;Placeholder preview&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { mode: 'preview' };
+
+  data() {
+    return [
+      { id:'01', name:'Experience the Source', cta:'Apply to Join the Delegation',
+        image:'uploads/Images%20for%20campaign/4-c6ceb23c.jpg',
+        headline:'Access the source.',
+        supporting:'Go beyond the showroom and trading desk to where the diamond journey begins.',
+        subject:'Wide documentary view of an approved Sierra Leone diamond-source environment',
+        orientation:'Match template format', crop:'Environmental wide, room for headline',
+        lighting:'Natural documentary colour, dignified and non-sensational',
+        composition:'Strong context, clear negative space toward the top',
+        rights:'Approved campaign-use image required' },
+      { id:'02', name:'From Mine to Market', cta:'Request Mission Information',
+        image:'uploads/Images%20for%20campaign/Img-80.jpg',
+        headline:'See the full value chain.',
+        supporting:'Connect extraction, provenance, trade, manufacturing, retail and trust.',
+        subject:'Documentary frames connecting extraction, trade and retail context',
+        orientation:'Match template format', crop:'Sequence-friendly, restrained',
+        lighting:'Natural documentary, no spectacle',
+        composition:'Room for headline; honest, not staged',
+        rights:'Approved campaign-use image required' },
+      { id:'03', name:'Responsible Sourcing in Practice', cta:'Request Mission Information',
+        image:'uploads/Images%20for%20campaign/IMG_9777.jpg',
+        headline:'Responsible sourcing in practice.',
+        supporting:'Examine traceability, livelihoods and community questions in context.',
+        subject:'Expert-led field evidence \u2014 documents, maps, traceability in context',
+        orientation:'Match template format', crop:'Medium, respectful',
+        lighting:'Captioned documentary, natural light',
+        composition:'Community agency, not hardship framing',
+        rights:'Consent required' },
+      { id:'04', name:'The People Behind Every Diamond', cta:'Request Mission Information',
+        image:'uploads/Images%20for%20campaign/IMG_9365-4a23949d.jpg',
+        headline:'Meet the people at the source.',
+        supporting:'Value chains are made of people with expertise, agency and livelihoods.',
+        subject:'Consented portrait(s) with name and role where permitted',
+        orientation:'Match template format', crop:'Chest-up, dignified',
+        lighting:'Soft natural light',
+        composition:'No anonymous hardship close-ups',
+        rights:'Model release / permission required' },
+      { id:'05', name:'A Working Delegation, Not a Tour', cta:'Apply to Join the Delegation',
+        image:'uploads/Images%20for%20campaign/TM%20day%202-65.jpg',
+        headline:'Not a tour. A working delegation.',
+        supporting:'Built for professional learning, access and contribution \u2014 not leisure.',
+        subject:'Delegates in a structured field briefing, professional meeting or site orientation',
+        orientation:'Match template format', crop:'Medium-wide, visible professional activity',
+        lighting:'Executive documentary',
+        composition:'Notebooks, PPE or discussion \u2014 avoid tourism poses and leisure imagery',
+        rights:'Attendee consent required' },
+      { id:'06', name:'Join a Selected International Delegation', cta:'Apply to Join the Delegation',
+        image:'uploads/Images%20for%20campaign/IMG_9557.jpg',
+        headline:'Join the delegation.',
+        supporting:'Applications are reviewed to build a relevant international peer group.',
+        subject:'Professional portrait grid with city labels and roles',
+        orientation:'Match template format', crop:'Grid, consistent framing',
+        lighting:'Consistent executive lighting',
+        composition:'Roles, not vanity titles; no unapproved delegate logos',
+        rights:'Delegate permission required' }
+    ];
+  }
+
+  build() {
+    const S = 0.233333;
+    const fmts = [
+      { key:'square', w:1080, h:1080, ratio:'1:1', dims:'1080\u00d71080' },
+      { key:'tall', w:1080, h:1350, ratio:'4:5', dims:'1080\u00d71350' },
+      { key:'story', w:1080, h:1920, ratio:'9:16', dims:'1080\u00d71920' }
+    ];
+    const concepts = this.data().map(c => {
+      const items = [];
+      ['A','B'].forEach(v => {
+        fmts.forEach(f => {
+          const dispH = Math.round(f.h * S);
+          items.push({
+            filename: 'PD26_'+c.id+'_META_'+f.w+'X'+f.h+'_'+v,
+            version: v,
+            versionShort: v==='A'?'A · Headline':'B · Message',
+            versionLabel: v==='A'?'A · Headline-led':'B · Message-led',
+            format: f.key, ratio: f.ratio, dims: f.dims,
+            name: c.name, concept: c.name, cta: c.cta, image: c.image,
+            headline: c.headline, supporting: c.supporting,
+            subject: c.subject, orientation: c.orientation, crop: c.crop,
+            lighting: c.lighting, composition: c.composition, rights: c.rights,
+            boxStyle: { position:'relative', width:'252px', height:dispH+'px', overflow:'hidden', border:'1px solid #C9BEA6', background:'#201D18' },
+            scaleStyle: { position:'absolute', top:0, left:0, width:f.w+'px', height:f.h+'px', transform:'scale('+S+')', transformOrigin:'top left' },
+            mountStyle: { width:'100%', height:'100%', display:'block' }
+          });
+        });
+      });
+      return { ...c, label: c.id+' '+c.name, items };
+    });
+    const allItems = [];
+    concepts.forEach(c => c.items.forEach(it => allItems.push(it)));
+    return { concepts, allItems };
+  }
+
+  renderVals() {
+    const mode = this.props.imageMode === 'Clean image-ready' ? 'clean' : this.state.mode;
+    const on = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'#C68F45',color:'#201D18'};
+    const off = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'transparent',color:'#9C927E'};
+    const { concepts, allItems } = this.build();
+    return {
+      concepts, allItems,
+      showLabels: mode !== 'clean',
+      previewBtnStyle: mode !== 'clean' ? on : off,
+      cleanBtnStyle: mode === 'clean' ? on : off,
+      setPreview: () => this.setState({ mode:'preview' }),
+      setClean: () => this.setState({ mode:'clean' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peace Diamond Trade Mission — Campaign Package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/peace-diamond-logo.png">
+<style>
+  :root{
+    --navy:#0F1E2E; --navy2:#04203e; --line:rgba(255,255,255,.12);
+    --ink:#e9edf2; --muted:#9fb0c0; --active:#FA3C00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:'Archivo',system-ui,sans-serif;
+    background:var(--navy); color:var(--ink);
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+  header{
+    background:linear-gradient(180deg,var(--navy2),var(--navy));
+    border-bottom:1px solid var(--line);
+    padding:14px 20px 0; flex:0 0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+  .brand img{height:34px; width:auto; display:block}
+  .brand h1{font-size:16px; font-weight:700; margin:0; letter-spacing:.2px}
+  .brand span{color:var(--muted); font-size:12px; font-weight:500}
+  nav{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .tab{
+    appearance:none; border:0; background:transparent; color:var(--muted);
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    padding:11px 15px; border-bottom:2px solid transparent; white-space:nowrap;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:#fff; border-bottom-color:var(--active)}
+  main{flex:1 1 auto; position:relative; background:#fff}
+  iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .loader{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:13px; background:var(--navy); z-index:2;
+  }
+  .loader.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="assets/peace-diamond-logo.png" alt="Peace Diamond">
+    <div>
+      <h1>Peace Diamond Trade Mission</h1>
+      <span>Campaign Package</span>
+    </div>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+  <div class="loader" id="loader">Loading…</div>
+  <iframe id="frame" title="section"></iframe>
+</main>
+<script>
+  const SECTIONS = [
+    ["Campaign System",   "campaign-system.dc.html"],
+    ["Meta Templates",    "meta-templates.dc.html"],
+    ["Google Templates",  "google-templates.dc.html"],
+    ["Carousels",         "carousels.dc.html"],
+    ["Video Storyboards", "video-storyboards.dc.html"],
+    ["Image Audit",       "image-audit.dc.html"],
+    ["QA Report",         "qa-report.dc.html"],
+  ];
+  const tabs = document.getElementById('tabs');
+  const frame = document.getElementById('frame');
+  const loader = document.getElementById('loader');
+
+  function load(idx){
+    const [,file] = SECTIONS[idx];
+    loader.classList.remove('hide');
+    frame.src = file;
+    [...tabs.children].forEach((b,i)=>b.classList.toggle('active', i===idx));
+    location.hash = idx;
+  }
+  frame.addEventListener('load', ()=>loader.classList.add('hide'));
+
+  SECTIONS.forEach(([label],i)=>{
+    const b = document.createElement('button');
+    b.className='tab'; b.textContent=label;
+    b.onclick=()=>load(i);
+    tabs.appendChild(b);
+  });
+
+  const start = Math.max(0, Math.min(SECTIONS.length-1, parseInt(location.hash.slice(1))||0));
+  load(start);
+</script>
+</body>
+</html>

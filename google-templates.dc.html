@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#E4DDCD;}
+  a{color:#9C6E2E;text-decoration:none;}
+  a:hover{color:#C68F45;}
+</style>
+</helmet>
+<div style="background:#E4DDCD;font-family:'Archivo',sans-serif;color:#201D18;padding:0 0 100px;">
+
+  <div style="position:sticky;top:0;z-index:50;background:rgba(32,29,24,0.96);backdrop-filter:blur(6px);border-bottom:1px solid #4A4438;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="height:26px;width:auto;display:block;">
+      <span style="font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#E4DDCD;text-transform:uppercase;">Google &amp; YouTube Templates</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C927E;text-transform:uppercase;">Image state</span>
+      <div style="display:flex;border:1px solid #5A5344;overflow:hidden;">
+        <button onClick="{{ setPreview }}" style="{{ previewBtnStyle }}">Placeholder preview</button>
+        <button onClick="{{ setClean }}" style="{{ cleanBtnStyle }}">Clean image-ready</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1220px;margin:0 auto;padding:0 40px;">
+
+    <section style="margin-top:44px;">
+      <div style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.26em;color:#9C6E2E;text-transform:uppercase;">Google Demand Gen &amp; YouTube &middot; PD26</div>
+      <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:46px;line-height:1.04;margin:18px 0 0;letter-spacing:-0.01em;">Peace Diamond Trade Mission &mdash;<br>Google &amp; YouTube templates</h1>
+      <p style="font-size:15px;line-height:1.55;color:#4B463C;max-width:720px;margin:18px 0 0;">Six concepts across four Google formats, each in a documentary-led and an information-led treatment, plus dedicated YouTube end-frame and video-scene templates and one optional factual price card. Minimal text throughout &mdash; short headline, Sierra Leone, dates, organiser, CTA. Toggle <b>Clean image-ready</b> to strip labels. Organised and managed exclusively by Empower Africa; no Rapaport references, no sourced photography.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;">
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">1200&times;628</span>
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">1200&times;1200</span>
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">960&times;1200</span>
+        <span style="font:500 11px 'IBM Plex Mono',monospace;padding:7px 12px;border:1px solid #B7AE97;background:#EFE9DB;">1920&times;1080</span>
+      </div>
+    </section>
+
+    <!-- CONCEPTS -->
+    <sc-for list="{{ concepts }}" as="c" hint-placeholder-count="6">
+      <section data-screen-label="{{ c.label }}" style="margin-top:58px;">
+        <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+          <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">{{ c.id }}</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;letter-spacing:-0.01em;">{{ c.name }}</h2>
+          <span style="margin-left:auto;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#4B463C;text-transform:uppercase;">&ldquo;{{ c.headline }}&rdquo; &middot; {{ c.cta }}</span>
+        </div>
+
+        <sc-for list="{{ c.rows }}" as="row" hint-placeholder-count="2">
+          <div style="margin-top:22px;">
+            <div style="font:600 10px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#6B6456;text-transform:uppercase;margin-bottom:12px;">{{ row.label }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;">
+              <sc-for list="{{ row.items }}" as="it" hint-placeholder-count="4">
+                <div>
+                  <div style="{{ it.boxStyle }}">
+                    <div style="{{ it.scaleStyle }}">
+                      <dc-import name="GoogleAd" image="{{ it.image }}" format="{{ it.format }}" mode="{{ it.mode }}" show-labels="{{ showLabels }}" headline="{{ it.headline }}" cta="{{ it.cta }}" subject="{{ it.subject }}" orientation="{{ it.orientation }}" crop="{{ it.crop }}" lighting="{{ it.lighting }}" composition="{{ it.composition }}" rights="{{ it.rights }}" style="{{ it.mountStyle }}" hint-size="100%,100%"></dc-import>
+                    </div>
+                  </div>
+                  <div style="font:400 9.5px/1.3 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">{{ it.filename }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+
+    <!-- YOUTUBE + VIDEO + PRICE -->
+    <section data-screen-label="YouTube & video" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">YouTube end-frame, video scene &amp; price</h2>
+        <span style="margin-left:auto;font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;">1920&times;1080</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:24px;">
+        <sc-for list="{{ specials }}" as="it" hint-placeholder-count="3">
+          <div>
+            <div style="font:600 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#6B6456;text-transform:uppercase;margin-bottom:8px;">{{ it.title }}</div>
+            <div style="{{ it.boxStyle }}">
+              <div style="{{ it.scaleStyle }}">
+                <dc-import name="GoogleAd" image="{{ it.image }}" format="wide" mode="{{ it.mode }}" show-labels="{{ showLabels }}" headline="{{ it.headline }}" cta="{{ it.cta }}" video-tag="{{ it.videoTag }}" subject="{{ it.subject }}" orientation="{{ it.orientation }}" crop="{{ it.crop }}" lighting="{{ it.lighting }}" composition="{{ it.composition }}" rights="{{ it.rights }}" style="{{ it.mountStyle }}" hint-size="100%,100%"></dc-import>
+              </div>
+            </div>
+            <div style="font:400 9.5px/1.3 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">{{ it.filename }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:16px;background:#EFE9DB;border:1px solid #C9BEA6;border-left:3px solid #C68F45;padding:16px 20px;">
+        <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C6E2E;text-transform:uppercase;">Video placeholder spec</div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font:400 12px/1.45 'IBM Plex Mono',monospace;color:#514B40;margin-top:12px;max-width:760px;">
+          <span style="color:#9C6E2E;">Scene</span><span>Approved wide establishing shot of Kono or another confirmed mission location</span>
+          <span style="color:#9C6E2E;">Duration</span><span>3&ndash;4 seconds</span>
+          <span style="color:#9C6E2E;">Motion</span><span>Slow, controlled camera movement</span>
+          <span style="color:#9C6E2E;">Text-safe</span><span>Left third</span>
+          <span style="color:#9C6E2E;">Treatment</span><span>Natural documentary</span>
+          <span style="color:#9C6E2E;">Rights</span><span>Approved campaign footage required</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSET-TO-CAMPAIGN MAPPING -->
+    <section data-screen-label="Campaign mapping" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Asset-to-campaign mapping</h2>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:0.5fr 1.3fr 1.3fr 1.6fr 1.1fr;background:#201D18;color:#EDE7D9;font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;">
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">ID</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Concept</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Google campaign</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Formats</div>
+          <div style="padding:11px 14px;">CTA</div>
+        </div>
+        <sc-for list="{{ concepts }}" as="c" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:0.5fr 1.3fr 1.3fr 1.6fr 1.1fr;border-top:1px solid #D8CFBB;font-size:11.5px;">
+            <div style="padding:10px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#9C6E2E;">{{ c.id }}</div>
+            <div style="padding:10px 14px;border-right:1px solid #C9BEA6;font-weight:600;">{{ c.name }}</div>
+            <div style="padding:10px 14px;border-right:1px solid #C9BEA6;color:#4B463C;">{{ c.campaign }}</div>
+            <div style="padding:10px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#4B463C;">4 sizes &times; doc + info</div>
+            <div style="padding:10px 14px;font-size:11px;">{{ c.cta }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- IMAGE + FOOTAGE REGISTER -->
+    <section data-screen-label="Footage register" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Image &amp; footage requirement register</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;">
+        <sc-for list="{{ concepts }}" as="c" hint-placeholder-count="6">
+          <div style="border:1px solid #C9BEA6;border-left:3px solid #C68F45;background:#EFE9DB;padding:16px 18px;">
+            <div style="font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#9C6E2E;text-transform:uppercase;">{{ c.id }} &middot; {{ c.name }}</div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font:400 11.5px/1.4 'IBM Plex Mono',monospace;color:#514B40;margin-top:12px;">
+              <span style="color:#9C6E2E;">Subject</span><span>{{ c.subject }}</span>
+              <span style="color:#9C6E2E;">Orient.</span><span>{{ c.orientation }}</span>
+              <span style="color:#9C6E2E;">Crop</span><span>{{ c.crop }}</span>
+              <span style="color:#9C6E2E;">Treat.</span><span>{{ c.lighting }}</span>
+              <span style="color:#9C6E2E;">Comp.</span><span>{{ c.composition }}</span>
+              <span style="color:#9C6E2E;">Rights</span><span>{{ c.rights }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- FILENAME REGISTER -->
+    <section data-screen-label="Filename register" style="margin-top:66px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:12px;">
+        <span style="font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;">&sect;</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;margin:0;">Filename register</h2>
+        <span style="margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#4B463C;text-transform:uppercase;">{{ registerCount }} assets &middot; status: planned</span>
+      </div>
+      <div style="margin-top:22px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:2.4fr 1.4fr 1fr 1fr;background:#201D18;color:#EDE7D9;font:500 9.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;">
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Filename</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Concept</div>
+          <div style="padding:11px 14px;border-right:1px solid #4A4438;">Size</div>
+          <div style="padding:11px 14px;">Treatment</div>
+        </div>
+        <sc-for list="{{ allItems }}" as="it" hint-placeholder-count="16">
+          <div style="display:grid;grid-template-columns:2.4fr 1.4fr 1fr 1fr;border-top:1px solid #D8CFBB;font-size:11px;">
+            <div style="padding:8px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#9C6E2E;">{{ it.filename }}</div>
+            <div style="padding:8px 14px;border-right:1px solid #C9BEA6;">{{ it.name }}</div>
+            <div style="padding:8px 14px;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;color:#4B463C;">{{ it.dims }}</div>
+            <div style="padding:8px 14px;font-family:'IBM Plex Mono',monospace;color:#6B6456;">{{ it.treat }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <footer style="margin-top:70px;border-top:1px solid #C9BEA6;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="assets/peace-diamond-logo.png" style="width:28px;height:auto;"><div><div style="font-family:'Newsreader',serif;font-size:15px;">Peace Diamond Trade Mission</div><div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-top:3px;">Organised and managed by Empower Africa</div></div></div>
+      <div style="font:400 11px 'IBM Plex Mono',monospace;color:#8F846E;text-align:right;line-height:1.6;">Google &amp; YouTube package v1<br>Brand colour &amp; Empower Africa logo shown as placeholders &mdash; confirm from brand kit</div>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;imageMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Placeholder preview&quot;,&quot;Clean image-ready&quot;],&quot;default&quot;:&quot;Placeholder preview&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { mode: 'preview' };
+
+  defs() {
+    return [
+      { id:'01', name:'Access the Source', headline:'Access the source.', cta:'Apply to Join the Delegation', image:'uploads/Images%20for%20campaign/5-0b0f9dd4.jpg', campaign:'Demand Gen \u2014 awareness',
+        subject:'Approved wide documentary view of a Sierra Leone diamond-source environment', orientation:'Match format', crop:'Environmental wide, negative space for headline', lighting:'Natural documentary, non-sensational', composition:'Context first, text-safe area clear', rights:'Approved campaign-use image required' },
+      { id:'02', name:'From Mine to Market', headline:'From mine to market.', cta:'Request Mission Information', image:'uploads/Images%20for%20campaign/Img-69.jpg', campaign:'Demand Gen \u2014 consideration',
+        subject:'Documentary frames connecting extraction, trade and retail context', orientation:'Match format', crop:'Restrained, sequence-friendly', lighting:'Natural documentary', composition:'Honest, room for short headline', rights:'Approved campaign-use image required' },
+      { id:'03', name:'Responsible Sourcing in Practice', headline:'Responsible sourcing in practice.', cta:'Request Mission Information', image:'uploads/Images%20for%20campaign/IMG_9780.jpg', campaign:'Demand Gen \u2014 consideration',
+        subject:'Field evidence of provenance and traceability in context', orientation:'Match format', crop:'Medium, respectful', lighting:'Captioned documentary, natural light', composition:'Community agency, not hardship framing', rights:'Consent required if identifiable' },
+      { id:'04', name:'Peace Diamond Village', headline:'Peace Diamond Village.', cta:'Request Mission Information', image:'uploads/Images%20for%20campaign/IMG_9365-4a23949d.jpg', campaign:'Demand Gen \u2014 destination',
+        subject:'Establishing view of Peace Diamond Village / Koyardu (verify project status)', orientation:'Match format', crop:'Establishing wide, environment first', lighting:'Golden-hour or overcast', composition:'Sense of place, dignified', rights:'Verify project status and obtain permission' },
+      { id:'05', name:'A Working Delegation, Not a Tour', headline:'Not a tour. A working delegation.', cta:'Apply to Join the Delegation', image:'uploads/Images%20for%20campaign/IMG_0063.jpg', campaign:'Demand Gen / YouTube \u2014 intent',
+        subject:'Delegates in a structured field briefing or site orientation', orientation:'Match format', crop:'Medium-wide, visible professional activity', lighting:'Executive documentary', composition:'Notebooks, PPE or discussion \u2014 avoid tourism poses', rights:'Attendee consent required' },
+      { id:'06', name:'Join a Selected International Delegation', headline:'Join the delegation.', cta:'Apply to Join the Delegation', image:'uploads/Images%20for%20campaign/IMG_6478.jpg', campaign:'Demand Gen \u2014 conversion / retargeting',
+        subject:'Professional portrait grid with city labels and roles', orientation:'Match format', crop:'Grid, consistent framing', lighting:'Consistent executive lighting', composition:'Roles, not vanity titles', rights:'Delegate permission required' }
+    ];
+  }
+
+  build() {
+    const S = 0.235;
+    const fmts = [
+      { key:'link', w:1200, h:628, dims:'1200\u00d7628' },
+      { key:'square', w:1200, h:1200, dims:'1200\u00d71200' },
+      { key:'portrait', w:960, h:1200, dims:'960\u00d71200' },
+      { key:'wide', w:1920, h:1080, dims:'1920\u00d71080' }
+    ];
+    const treatments = [ {mode:'doc', label:'Documentary-led', tag:'DOC'}, {mode:'info', label:'Information-led', tag:'INFO'} ];
+    const concepts = [], allItems = [];
+    this.defs().forEach(c => {
+      const rows = treatments.map(t => {
+        const items = fmts.map(f => {
+          const rec = {
+            filename:'PD26_'+c.id+'_GGL_'+f.w+'X'+f.h+'_'+t.tag,
+            format:f.key, mode:t.mode, dims:f.dims, treat:t.label,
+            name:c.name, headline:c.headline, cta:c.cta, image:c.image,
+            subject:c.subject, orientation:c.orientation, crop:c.crop, lighting:c.lighting, composition:c.composition, rights:c.rights,
+            boxStyle:{ position:'relative', width:Math.round(f.w*S)+'px', height:Math.round(f.h*S)+'px', overflow:'hidden', border:'1px solid #C9BEA6', background:'#201D18' },
+            scaleStyle:{ position:'absolute', top:0, left:0, width:f.w+'px', height:f.h+'px', transform:'scale('+S+')', transformOrigin:'top left' },
+            mountStyle:{ width:'100%', height:'100%', display:'block' }
+          };
+          allItems.push(rec);
+          return rec;
+        });
+        return { label:t.label, items };
+      });
+      concepts.push({ ...c, label:c.id+' '+c.name, rows });
+    });
+
+    // specials at 1920x1080
+    const SV = 0.30;
+    const f = { w:1920, h:1080 };
+    const mk = (o) => ({
+      ...o,
+      boxStyle:{ position:'relative', width:Math.round(f.w*SV)+'px', height:Math.round(f.h*SV)+'px', overflow:'hidden', border:'1px solid #C9BEA6', background:'#201D18' },
+      scaleStyle:{ position:'absolute', top:0, left:0, width:f.w+'px', height:f.h+'px', transform:'scale('+SV+')', transformOrigin:'top left' },
+      mountStyle:{ width:'100%', height:'100%', display:'block' }
+    });
+    const specials = [
+      mk({ title:'YouTube end-frame', mode:'endframe', filename:'PD26_YT_ENDFRAME_1920X1080', headline:'Access the source.', cta:'Apply to Join the Delegation' }),
+      mk({ title:'Video scene placeholder', mode:'video', filename:'PD26_YT_VIDEOSCENE_1920X1080', headline:'', cta:'', videoTag:'VIDEO PLACEHOLDER', image:'uploads/Images%20for%20campaign/4-c6ceb23c.jpg',
+        subject:'Approved wide establishing shot of Kono or another confirmed mission location', orientation:'Landscape 16:9', crop:'Wide, text-safe left third', lighting:'Natural documentary', composition:'Slow controlled camera movement, 3\u20134s', rights:'Approved campaign footage required' }),
+      mk({ title:'Optional price card (factual)', mode:'price', filename:'PD26_INFO_PRICE_1920X1080', headline:'', cta:'Request Mission Information' })
+    ];
+
+    allItems.push(...specials.map(s=>({filename:s.filename,name:s.title,dims:'1920\u00d71080',treat: s.mode==='endframe'?'End-frame':s.mode==='video'?'Video scene':'Price'})));
+
+    return { concepts, specials, allItems, registerCount: allItems.length };
+  }
+
+  renderVals() {
+    const mode = this.props.imageMode === 'Clean image-ready' ? 'clean' : this.state.mode;
+    const on = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'#C68F45',color:'#201D18'};
+    const off = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'transparent',color:'#9C927E'};
+    const { concepts, specials, allItems, registerCount } = this.build();
+    return {
+      concepts, specials, allItems, registerCount,
+      showLabels: mode !== 'clean',
+      previewBtnStyle: mode !== 'clean' ? on : off,
+      cleanBtnStyle: mode === 'clean' ? on : off,
+      setPreview: () => this.setState({ mode:'preview' }),
+      setClean: () => this.setState({ mode:'clean' })
+    };
+  }
+}
+</script>
+</body>
+</html>

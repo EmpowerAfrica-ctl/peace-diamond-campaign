@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:14px;">
+  <sc-for list="{{ scenes }}" as="s" hint-placeholder-count="5">
+    <div style="flex:0 0 auto;width:232px;">
+      <dc-import name="StoryScene" kind="{{ s.kind }}" show-labels="{{ showLabels }}" ratio="{{ ratio }}" ratio-label="{{ ratioLabel }}" num="{{ s.num }}" duration="{{ s.duration }}" vo="{{ s.vo }}" ost="{{ s.ost }}" shot="{{ s.shot }}" movement="{{ s.movement }}" transition="{{ s.transition }}" subtitle="{{ subtitle }}" subject="{{ s.subject }}" orientation="{{ s.orientation }}" crop="{{ s.crop }}" lighting="{{ s.lighting }}" composition="{{ s.composition }}" rights="{{ s.rights }}" hint-size="232px,400px"></dc-import>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;scenes&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;any[]&quot;},&quot;ratio&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;9/16&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;ratioLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return {
+      scenes: p.scenes || [],
+      ratio: p.ratio || '9/16',
+      ratioLabel: p.ratioLabel || '',
+      subtitle: p.subtitle || '',
+      showLabels: p.showLabels ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

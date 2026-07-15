@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+</helmet>
+<div style="border:1px solid #C9BEA6;background:#F4EFE3;display:flex;flex-direction:column;overflow:hidden;">
+
+  <!-- END FRAME -->
+  <sc-if value="{{ isEnd }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ endStyle }}">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(198,143,69,0.05) 0,rgba(198,143,69,0.05) 1px,transparent 1px,transparent 26px);"></div>
+      <img src="assets/peace-diamond-logo.png" style="width:46px;height:auto;position:relative;">
+      <div style="font-family:'Newsreader',serif;font-size:19px;color:#F6F2E9;margin-top:14px;position:relative;text-align:center;line-height:1.15;">Peace Diamond<br>Trade Mission</div>
+      <div style="font:500 8.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#C68F45;text-transform:uppercase;margin-top:10px;position:relative;text-align:center;">Sierra Leone<br>11&ndash;16 October 2026</div>
+      <div style="font:700 12px/1 Archivo,sans-serif;color:#C68F45;border-bottom:2px solid #C68F45;padding-bottom:5px;margin-top:14px;position:relative;">Apply to Join the Delegation</div>
+      <div style="font:500 8px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#8F846E;text-transform:uppercase;margin-top:12px;position:relative;text-align:center;">Organised and managed by Empower Africa<br><span style="color:#C9BEA6;text-transform:none;letter-spacing:.02em;">peacediamond.com/trade-mission/</span></div>
+    </div>
+    <div style="padding:12px 14px;">
+      <div style="font:400 12px/1.45 'Newsreader',serif;color:#201D18;font-style:italic;">End frame &mdash; held {{ duration }}. Music sting only.</div>
+      <div style="height:1px;background:#DED4BF;margin:10px 0;"></div>
+      <div style="font:400 10px/1.4 'IBM Plex Mono',monospace;color:#514B40;">Static brand lock-up; CTA + URL on ink. Logo safe-area preserved across all three formats.</div>
+    </div>
+  </sc-if>
+
+  <!-- SCENE -->
+  <sc-if value="{{ isScene }}" hint-placeholder-val="{{ true }}">
+    <div style="{{ frameStyle }}">
+      <dc-import name="ImagePlaceholder" variant="compact" chip-top="true" show-labels="{{ showLabels }}" ratio-label="{{ ratioLabel }}" subject="{{ subject }}" orientation="{{ orientation }}" crop="{{ crop }}" lighting="{{ lighting }}" composition="{{ composition }}" rights="{{ rights }}" style="{{ imgStyle }}" hint-size="100%,100%"></dc-import>
+      <div style="{{ scrimStyle }}"></div>
+      <div style="{{ sceneTagStyle }}"><span style="color:#C68F45;">SC {{ num }}</span> &middot; {{ duration }}</div>
+      <div style="{{ ostWrapStyle }}"><span style="{{ ostStyle }}">{{ ost }}</span></div>
+      <div style="{{ subtitleStyle }}">{{ subtitle }}</div>
+    </div>
+    <div style="padding:14px 15px;">
+      <div style="font:400 12px/1.45 'Newsreader',serif;color:#201D18;font-style:italic;min-height:34px;">&ldquo;{{ vo }}&rdquo;</div>
+      <div style="height:1px;background:#DED4BF;margin:11px 0;"></div>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font:400 10px/1.35 'IBM Plex Mono',monospace;color:#514B40;">
+        <span style="color:#9C6E2E;">Shot</span><span>{{ shot }}</span>
+        <span style="color:#9C6E2E;">Move</span><span>{{ movement }}</span>
+        <span style="color:#9C6E2E;">Trans</span><span>{{ transition }}</span>
+        <span style="color:#9C6E2E;">Rights</span><span>{{ rights }}</span>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:232,&quot;height&quot;:420},&quot;isEnd&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showLabels&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;ratio&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;9/16&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;ratioLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;num&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;01&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;duration&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4s&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;vo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;ost&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;shot&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;movement&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;transition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;subject&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;orientation&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;crop&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;lighting&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;composition&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;rights&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const show = p.showLabels ?? true;
+    const ratio = p.ratio || '9/16';
+    const isEnd = p.kind === 'end';
+    const ink='#201D18', gold='#C68F45', cream='#F6F2E9';
+    const ostSize = ratio==='16/9' ? 22 : ratio==='1/1' ? 20 : 24;
+    return {
+      isEnd, isScene: !isEnd,
+      showLabels: show,
+      ratioLabel: p.ratioLabel || '',
+      subject:p.subject, orientation:p.orientation, crop:p.crop, lighting:p.lighting, composition:p.composition, rights:p.rights || 'Rights TBC',
+      num:p.num||'', duration:p.duration||'', vo:p.vo||'', ost:p.ost||'',
+      shot:p.shot||'', movement:p.movement||'', transition:p.transition||'',
+      subtitle: p.subtitle || 'Burned-in captions',
+      frameStyle:{ position:'relative', width:'100%', aspectRatio:ratio, background:ink, overflow:'hidden' },
+      endStyle:{ position:'relative', width:'100%', aspectRatio:ratio, background:ink, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'16px', overflow:'hidden' },
+      imgStyle:{ position:'absolute', inset:0 },
+      scrimStyle:{ position:'absolute', left:0,right:0,bottom:0, height:'60%', background:'linear-gradient(to top, rgba(18,16,13,0.9), rgba(18,16,13,0))', pointerEvents:'none' },
+      sceneTagStyle:{ position:'absolute', top:'8px', left:'8px', font:"600 9px/1 'IBM Plex Mono',monospace", letterSpacing:'.12em', color:cream, background:'rgba(18,16,13,0.6)', padding:'4px 7px', textTransform:'uppercase', zIndex:3 },
+      ostWrapStyle:{ position:'absolute', left:'10px', right:'10px', bottom:'26px', zIndex:3 },
+      ostStyle:{ fontFamily:"Newsreader, serif", fontWeight:400, fontSize:ostSize+'px', lineHeight:'1.05', color:cream, textShadow:'0 1px 8px rgba(0,0,0,0.5)' },
+      subtitleStyle:{ position:'absolute', left:'10px', right:'10px', bottom:'8px', font:"600 8px/1.2 Archivo, sans-serif", color:'rgba(246,242,233,0.72)', textAlign:'center', letterSpacing:'.02em', zIndex:3 }
+    };
+  }
+}
+</script>
+</body>
+</html>

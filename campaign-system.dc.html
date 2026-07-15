@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#E4DDCD;}
+  a{color:#9C6E2E;text-decoration:none;}
+  a:hover{color:#C68F45;}
+</style>
+</helmet>
+<div style="background:#E4DDCD;font-family:'Archivo',sans-serif;color:#201D18;padding:0 0 90px;">
+
+  <!-- CONTROL BAR -->
+  <div style="position:sticky;top:0;z-index:50;background:rgba(32,29,24,0.96);backdrop-filter:blur(6px);border-bottom:1px solid #4A4438;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="height:26px;width:auto;display:block;">
+      <span style="font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;color:#E4DDCD;text-transform:uppercase;">Peace Diamond &mdash; Campaign Visual System</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9C927E;text-transform:uppercase;">Image state</span>
+      <div style="display:flex;border:1px solid #5A5344;border-radius:2px;overflow:hidden;">
+        <button onClick="{{ setPreview }}" style="{{ previewBtnStyle }}">Placeholder preview</button>
+        <button onClick="{{ setClean }}" style="{{ cleanBtnStyle }}">Clean image-ready</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1360px;margin:0 auto;padding:0 40px;">
+
+    <!-- 01 CREATIVE DIRECTION / COVER -->
+    <section data-screen-label="01 Creative direction" style="margin-top:46px;">
+      <div style="position:relative;background:#201D18;color:#EDE7D9;padding:64px 60px 58px;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(198,143,69,0.05) 0px,rgba(198,143,69,0.05) 1px,transparent 1px,transparent 26px);pointer-events:none;"></div>
+        <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;">
+          <div style="max-width:760px;">
+            <div style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.28em;color:#C68F45;text-transform:uppercase;">Campaign creative-direction board</div>
+            <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:60px;line-height:1.02;letter-spacing:-0.01em;margin:26px 0 0;color:#F6F2E9;">The Peace Diamond<br>Trade Mission to Sierra Leone</h1>
+            <p style="font-size:17px;line-height:1.55;color:#C9BEA6;max-width:600px;margin:24px 0 0;">A selected international working delegation to the source &mdash; source-level learning, community context and planned stakeholder engagement. One unified, executive documentary system across every paid and organic format.</p>
+            <div style="display:flex;gap:36px;flex-wrap:wrap;margin-top:34px;">
+              <div><div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#8F846E;text-transform:uppercase;">Destination</div><div style="font-size:16px;margin-top:7px;color:#EDE7D9;">Kono District &middot; Peace Diamond Village &middot; Freetown</div></div>
+            <div><div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#8F846E;text-transform:uppercase;">Mission dates</div><div style="font-size:16px;margin-top:7px;color:#EDE7D9;">11&ndash;16 October 2026</div></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:16px;border:1px solid #4A4438;padding:26px 30px;min-width:210px;">
+            <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="width:96px;height:auto;display:block;">
+            <div style="text-align:center;">
+              <div style="font-family:'Newsreader',serif;font-size:19px;letter-spacing:.02em;color:#F6F2E9;">Peace Diamond</div>
+              <div style="font:500 9px/1.4 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#C68F45;text-transform:uppercase;margin-top:6px;">Trade Mission 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- tone row -->
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid #C9BEA6;border-top:none;">
+        <div style="padding:26px 30px;border-right:1px solid #C9BEA6;">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#4E7A5E;text-transform:uppercase;">The campaign must feel</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <span style="font-size:13px;padding:6px 12px;border:1px solid #B7AE97;background:#EFE9DB;">Executive</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px solid #B7AE97;background:#EFE9DB;">International</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px solid #B7AE97;background:#EFE9DB;">Purpose-led</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px solid #B7AE97;background:#EFE9DB;">Credible</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px solid #B7AE97;background:#EFE9DB;">Human</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px solid #B7AE97;background:#EFE9DB;">Selective</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px solid #B7AE97;background:#EFE9DB;">Respectful</span>
+          </div>
+        </div>
+        <div style="padding:26px 30px;">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#A8443A;text-transform:uppercase;">Deliberately avoid</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <span style="font-size:13px;padding:6px 12px;border:1px dashed #C29A93;color:#7A4A43;">Tourism-poster styling</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px dashed #C29A93;color:#7A4A43;">Gold &amp; sparkle excess</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px dashed #C29A93;color:#7A4A43;">Saviour narratives</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px dashed #C29A93;color:#7A4A43;">Poverty framing</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px dashed #C29A93;color:#7A4A43;">Decorative motifs</span>
+            <span style="font-size:13px;padding:6px 12px;border:1px dashed #C29A93;color:#7A4A43;">Rapaport references</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 BRAND & LOGO HIERARCHY -->
+    <section data-screen-label="02 Brand & logo hierarchy" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">02</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Brand &amp; logo hierarchy</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:1px solid #C9BEA6;">
+        <!-- hierarchy ladder -->
+        <div style="padding:34px 34px;border-right:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#8F846E;text-transform:uppercase;">Order of authority</div>
+          <div style="display:flex;flex-direction:column;gap:2px;margin-top:22px;">
+            <div style="display:flex;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid #D8CFBB;">
+              <span style="font:600 13px/1 'IBM Plex Mono',monospace;color:#C68F45;">01</span>
+              <div><div style="font-family:'Newsreader',serif;font-size:22px;">Peace Diamond Trade Mission</div><div style="font-size:13px;color:#6B6456;margin-top:3px;">Programme identity &mdash; leads every asset</div></div>
+            </div>
+            <div style="display:flex;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid #D8CFBB;">
+              <span style="font:600 13px/1 'IBM Plex Mono',monospace;color:#C68F45;">02</span>
+              <div><div style="font-family:'Newsreader',serif;font-size:20px;">Organised and managed by Empower Africa</div><div style="font-size:13px;color:#6B6456;margin-top:3px;">Sole organiser, operator &amp; campaign authority</div></div>
+            </div>
+            <div style="display:flex;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid #D8CFBB;">
+              <span style="font:600 13px/1 'IBM Plex Mono',monospace;color:#C68F45;">03</span>
+              <div><div style="font-family:'Newsreader',serif;font-size:20px;">Sierra Leone</div><div style="font-size:13px;color:#6B6456;margin-top:3px;">Destination</div></div>
+            </div>
+            <div style="display:flex;gap:18px;align-items:baseline;padding:16px 0;">
+              <span style="font:600 13px/1 'IBM Plex Mono',monospace;color:#C68F45;">04</span>
+              <div><div style="font-family:'Newsreader',serif;font-size:20px;">11&ndash;16 October 2026</div><div style="font-size:13px;color:#6B6456;margin-top:3px;">Mission dates &mdash; publication pending sign-off</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- lockups -->
+        <div style="padding:34px 34px;">
+          <div style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#8F846E;text-transform:uppercase;">Standard co-presentation lockup</div>
+          <div style="margin-top:22px;background:#201D18;padding:34px 30px;display:flex;flex-direction:column;align-items:center;gap:18px;">
+            <img src="assets/peace-diamond-logo.png" alt="Peace Diamond" style="width:78px;height:auto;">
+            <div style="font-family:'Newsreader',serif;font-size:22px;color:#F6F2E9;text-align:center;">Peace Diamond Trade Mission</div>
+            <div style="width:46px;height:1px;background:#4A4438;"></div>
+            <div style="font:500 9px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#C68F45;text-transform:uppercase;text-align:center;">Organised and managed by</div>
+            <div style="width:100%;max-width:220px;height:52px;border:1px dashed #6E6552;display:flex;align-items:center;justify-content:center;text-align:center;color:#9C927E;font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;">EMPOWER AFRICA LOGO<br>(drop approved file here)</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+            <div style="border:1px solid #B7AE97;padding:12px 14px;font-size:12px;line-height:1.4;color:#3F5C4A;"><b style="color:#2F7A50;">Do</b> &mdash; keep Peace Diamond logo clear-space equal to its width; place organiser line beneath.</div>
+            <div style="border:1px solid #C29A93;padding:12px 14px;font-size:12px;line-height:1.4;color:#7A4A43;"><b>Never</b> &mdash; recolour, redraw or stretch either logo; never add Rapaport or prior partner lock-ups.</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;background:#EFE9DB;border:1px solid #C9BEA6;padding:14px 20px;font-size:12.5px;color:#6B6456;">Standard organiser line, use verbatim: <span style="font-family:'IBM Plex Mono',monospace;color:#201D18;">&ldquo;Organised and managed by Empower Africa.&rdquo;</span></div>
+    </section>
+
+    <!-- 03 TYPOGRAPHY -->
+    <section data-screen-label="03 Typography" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">03</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Typography system</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border:1px solid #C9BEA6;">
+        <div style="padding:26px;border-right:1px solid #C9BEA6;">
+          <div style="font-family:'Newsreader',serif;font-size:52px;line-height:1;">Ag</div>
+          <div style="font-family:'Newsreader',serif;font-size:17px;margin-top:14px;">Newsreader</div>
+          <div style="font-size:12px;color:#6B6456;margin-top:6px;line-height:1.4;">Headlines &amp; editorial. Documentary, journalistic authority. Sentence case.</div>
+        </div>
+        <div style="padding:26px;border-right:1px solid #C9BEA6;">
+          <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:52px;line-height:1;">Ag</div>
+          <div style="font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;margin-top:14px;">Archivo</div>
+          <div style="font-size:12px;color:#6B6456;margin-top:6px;line-height:1.4;">Supporting copy, UI, CTAs, labels. Clean, neutral, mobile-safe.</div>
+        </div>
+        <div style="padding:26px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:48px;line-height:1;">Ag</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:17px;margin-top:14px;">IBM Plex Mono</div>
+          <div style="font-size:12px;color:#6B6456;margin-top:6px;line-height:1.4;">Kickers, disclaimers, placeholder specs &amp; data.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:150px 1fr;">
+          <div style="padding:20px 22px;border-right:1px solid #C9BEA6;border-bottom:1px solid #C9BEA6;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;">Campaign headline</div>
+          <div style="padding:16px 22px;border-bottom:1px solid #C9BEA6;"><span style="font-family:'Newsreader',serif;font-size:38px;line-height:1.02;">Access the source.</span><span style="display:block;font:500 10px 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:6px;">Newsreader 400 &middot; 48&ndash;64px &middot; tracking &minus;1%</span></div>
+
+          <div style="padding:20px 22px;border-right:1px solid #C9BEA6;border-bottom:1px solid #C9BEA6;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;">Supporting headline</div>
+          <div style="padding:16px 22px;border-bottom:1px solid #C9BEA6;"><span style="font-family:'Archivo',sans-serif;font-weight:600;font-size:22px;">A working delegation, not a tour.</span><span style="display:block;font:500 10px 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:6px;">Archivo 600 &middot; 20&ndash;26px</span></div>
+
+          <div style="padding:20px 22px;border-right:1px solid #C9BEA6;border-bottom:1px solid #C9BEA6;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;">Mission name</div>
+          <div style="padding:16px 22px;border-bottom:1px solid #C9BEA6;"><span style="font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;">Peace Diamond Trade Mission</span></div>
+
+          <div style="padding:20px 22px;border-right:1px solid #C9BEA6;border-bottom:1px solid #C9BEA6;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;">Date / Destination</div>
+          <div style="padding:16px 22px;border-bottom:1px solid #C9BEA6;"><span style="font:500 13px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;">11&ndash;16 Oct 2026 &nbsp;&middot;&nbsp; Sierra Leone</span></div>
+
+          <div style="padding:20px 22px;border-right:1px solid #C9BEA6;border-bottom:1px solid #C9BEA6;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;">Supporting copy</div>
+          <div style="padding:16px 22px;border-bottom:1px solid #C9BEA6;"><span style="font-family:'Archivo',sans-serif;font-size:15px;line-height:1.55;color:#3B372F;">First-hand engagement with source communities, Peace Diamond Village and planned industry and public-sector stakeholders.</span></div>
+
+          <div style="padding:20px 22px;border-right:1px solid #C9BEA6;border-bottom:1px solid #C9BEA6;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;">CTA</div>
+          <div style="padding:16px 22px;border-bottom:1px solid #C9BEA6;display:flex;gap:12px;align-items:center;flex-wrap:wrap;"><span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:13px;padding:11px 20px;">Apply to Join the Delegation</span><span style="display:inline-block;border:1px solid #201D18;color:#201D18;font-weight:600;font-size:13px;padding:11px 20px;">Request Mission Information</span></div>
+
+          <div style="padding:20px 22px;border-right:1px solid #C9BEA6;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8F846E;text-transform:uppercase;">Disclaimer / Placeholder label</div>
+          <div style="padding:16px 22px;"><span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#6B6456;">Applications are reviewed; submission does not guarantee acceptance.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 COLOUR -->
+    <section data-screen-label="04 Colour" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">04</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Colour system</h2>
+        <span style="margin-left:auto;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#A8443A;text-transform:uppercase;">Provisional &mdash; confirm from Empower Africa brand kit</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px;">
+        <div style="border:1px solid #C9BEA6;overflow:hidden;"><div style="height:112px;background:#201D18;"></div><div style="padding:12px 14px;"><div style="font-size:13px;font-weight:600;">Documentary ink</div><div style="font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;margin-top:3px;">#201D18</div></div></div>
+        <div style="border:1px solid #C9BEA6;overflow:hidden;"><div style="height:112px;background:#C68F45;"></div><div style="padding:12px 14px;"><div style="font-size:13px;font-weight:600;">Peace Diamond gold</div><div style="font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;margin-top:3px;">#C68F45 &middot; from logo</div></div></div>
+        <div style="border:1px solid #C9BEA6;overflow:hidden;"><div style="height:112px;background:#9C6E2E;"></div><div style="padding:12px 14px;"><div style="font-size:13px;font-weight:600;">Deep gold</div><div style="font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;margin-top:3px;">#9C6E2E &middot; text on cream</div></div></div>
+        <div style="border:1px solid #C9BEA6;overflow:hidden;"><div style="height:112px;background:#EFE9DB;"></div><div style="padding:12px 14px;"><div style="font-size:13px;font-weight:600;">Paper</div><div style="font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;margin-top:3px;">#EFE9DB</div></div></div>
+        <div style="border:1px solid #C9BEA6;overflow:hidden;"><div style="height:112px;background:#8A8175;"></div><div style="padding:12px 14px;"><div style="font-size:13px;font-weight:600;">Stone (placeholder tint)</div><div style="font:400 11px 'IBM Plex Mono',monospace;color:#6B6456;margin-top:3px;">#8A8175</div></div></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#6B6456;">
+        <span>Ratio guide &mdash; ink &amp; paper carry ~90% of surface; gold reserved for CTAs, rules and the logo. No secondary accents.</span>
+      </div>
+    </section>
+
+    <!-- 05 IMAGE-PLACEHOLDER LIBRARY -->
+    <section data-screen-label="05 Image-placeholder library" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">05</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Image-placeholder library</h2>
+        <span style="margin-left:auto;font:400 12px/1.4 'IBM Plex Mono',monospace;color:#6B6456;">Toggle &ldquo;Clean image-ready&rdquo; above to strip labels for hand-off.</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;">
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Delegates in a professional field briefing, Sierra Leone" orientation="Landscape" crop="Medium-wide, people right" lighting="Natural, documentary" composition="Eye-line to speaker" rights="Approved campaign-use image" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Professional meeting / round-table" orientation="Landscape" crop="Medium, over-shoulder" lighting="Available interior light" composition="Two-thirds group" rights="Attendee consent required" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Community engagement" orientation="Landscape" crop="Wide, context-led" lighting="Natural" composition="Show agency, no hardship close-up" rights="Written community consent" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Peace Diamond Village / Koyardu" orientation="Landscape" crop="Establishing wide" lighting="Golden-hour or overcast" composition="Environment first" rights="Verify project status + permission" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Mining environment (artisanal)" orientation="Landscape" crop="Wide, no spectacle" lighting="Hard daylight, honest" composition="Work in context" rights="Site + worker consent" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Portrait" subject="Delegate portrait" orientation="Portrait" crop="Chest-up, negative space" lighting="Soft directional" composition="Confident, professional" rights="Model release" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Portrait" subject="Testimonial portrait" orientation="Portrait" crop="Head-and-shoulders" lighting="Natural, dignified" composition="Space for name + role" rights="Verified quote + permission" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Freetown" orientation="Landscape" crop="Cityscape / arrival" lighting="Daylight" composition="Sense of place, not tourism" rights="Approved campaign-use image" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Kono District" orientation="Landscape" crop="Landscape / route" lighting="Natural" composition="Terrain + context" rights="Approved campaign-use image" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Graphic" subject="Map or route graphic" orientation="Flexible" crop="Restrained route line" lighting="N/A &mdash; vector" composition="Freetown &rarr; Kono" rights="Internal graphic" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Landscape" subject="Government / institutional engagement" orientation="Landscape" crop="Formal medium-wide" lighting="Interior formal" composition="Balanced, credible" rights="Institutional approval" hint-size="100%,100%"></dc-import></div>
+        <div style="height:236px;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Video 16:9" subject="Video footage frame" orientation="Landscape 16:9" crop="Documentary sequence" lighting="Natural, captioned" composition="Safe zones for text" rights="Cleared footage + captions" hint-size="100%,100%"></dc-import></div>
+      </div>
+    </section>
+
+    <!-- 06 LAYOUT SYSTEM -->
+    <section data-screen-label="06 Layout system" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">06</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Layout system</h2>
+        <span style="margin-left:auto;font:400 12px 'IBM Plex Mono',monospace;color:#6B6456;">Nine template rules &middot; 8-col grid &middot; consistent safe margins</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;">
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:12px;position:relative;">
+            <div style="position:absolute;inset:12px;background:repeating-linear-gradient(135deg,#E3DAC7 0,#E3DAC7 6px,#DACFB8 6px,#DACFB8 12px);border:1px solid #C9BEA6;"></div>
+            <div style="position:absolute;left:12px;right:12px;bottom:12px;height:40px;background:#201D18;"></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Image-dominant</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Full-bleed field image; headline + CTA in a grounded bottom band.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:12px;display:flex;gap:8px;">
+            <div style="flex:1;background:repeating-linear-gradient(135deg,#E3DAC7 0,#E3DAC7 6px,#DACFB8 6px,#DACFB8 12px);border:1px solid #C9BEA6;"></div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;"><div style="height:9px;width:80%;background:#201D18;"></div><div style="height:6px;width:60%;background:#C9BEA6;"></div><div style="height:6px;width:66%;background:#C9BEA6;"></div><div style="height:22px;width:70%;background:#C68F45;margin-top:6px;"></div></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Split-image</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Image one side, structured copy the other. Ideal for fee / logistics.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:16px;display:flex;flex-direction:column;gap:7px;">
+            <div style="height:11px;width:70%;background:#201D18;"></div><div style="height:6px;width:50%;background:#C9BEA6;"></div>
+            <div style="flex:1;margin-top:6px;background:repeating-linear-gradient(135deg,#E3DAC7 0,#E3DAC7 6px,#DACFB8 6px,#DACFB8 12px);border:1px solid #C9BEA6;"></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Editorial</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Text-led, generous margins; documentary image supports below.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:20px;background:#201D18;display:flex;flex-direction:column;justify-content:center;gap:8px;">
+            <div style="width:26px;height:2px;background:#C68F45;"></div>
+            <div style="height:9px;width:75%;background:#EDE7D9;"></div><div style="height:6px;width:55%;background:#6E6552;"></div><div style="height:6px;width:60%;background:#6E6552;"></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Information card</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Ink panel, no image; fact-forward for programme detail.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:16px;display:flex;gap:12px;align-items:center;">
+            <div style="width:52px;height:52px;border-radius:50%;background:repeating-linear-gradient(135deg,#E3DAC7 0,#E3DAC7 6px,#DACFB8 6px,#DACFB8 12px);border:1px solid #C9BEA6;flex:none;"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;"><div style="height:7px;width:90%;background:#201D18;"></div><div style="height:7px;width:80%;background:#201D18;"></div><div style="height:6px;width:45%;background:#C68F45;margin-top:4px;"></div></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Testimonial</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Verified quote, portrait, name + role. Never a placeholder quote.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:18px;display:flex;flex-direction:column;justify-content:center;">
+            <div style="font-family:'Newsreader',serif;font-size:34px;color:#201D18;">$3,500</div>
+            <div style="height:6px;width:60%;background:#C9BEA6;margin-top:10px;"></div><div style="height:6px;width:48%;background:#C9BEA6;margin-top:6px;"></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Fee &amp; eligibility</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Core fee prominent; inclusions + exclusions adjacent. No &ldquo;all-inclusive&rdquo;.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:18px;background:#201D18;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;">
+            <div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#C68F45;">APPLICATIONS CLOSE</div>
+            <div style="font-family:'Newsreader',serif;font-size:24px;color:#F6F2E9;">Date TBC</div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Deadline</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Single factual date, high contrast. Publish only once approved.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:16px;display:flex;gap:8px;align-items:center;">
+            <div style="flex:1;height:100px;background:repeating-linear-gradient(135deg,#E3DAC7 0,#E3DAC7 6px,#DACFB8 6px,#DACFB8 12px);border:1px solid #C9BEA6;"></div>
+            <div style="flex:1;height:100px;background:repeating-linear-gradient(135deg,#E3DAC7 0,#E3DAC7 6px,#DACFB8 6px,#DACFB8 12px);border:1px solid #C9BEA6;opacity:.7;"></div>
+            <div style="flex:none;width:26px;height:100px;background:#DACFB8;border:1px solid #C9BEA6;opacity:.5;"></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Carousel</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Sequenced cards; consistent footer lockup; one idea per card.</div></div>
+        </div>
+
+        <div style="border:1px solid #C9BEA6;background:#EFE9DB;">
+          <div style="height:150px;padding:18px;background:#201D18;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;">
+            <img src="assets/peace-diamond-logo.png" style="width:34px;height:auto;">
+            <div style="height:20px;width:56%;background:#C68F45;"></div>
+          </div>
+          <div style="padding:14px 16px;border-top:1px solid #C9BEA6;"><div style="font-weight:600;font-size:14px;">Video end frame</div><div style="font-size:12px;color:#6B6456;margin-top:4px;line-height:1.4;">Logo, organiser line, single CTA on ink. Held 2&ndash;3s.</div></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 07 CONCEPT TEMPLATES -->
+    <section data-screen-label="07 Concept templates" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">07</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Six campaign-concept templates</h2>
+        <span style="margin-left:auto;font:400 12px 'IBM Plex Mono',monospace;color:#6B6456;">Shown at 4:5 &middot; image-dominant treatment</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;">
+
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+          <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" chip-top="true" ratio-label="4:5" subject="Kono mine-site documentary, local context" orientation="Portrait 4:5" crop="Wide, no spectacle" lighting="Honest daylight" composition="Room for headline" rights="Approved image" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+          <div style="position:absolute;top:16px;left:16px;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#F6F2E9;text-transform:uppercase;background:rgba(32,29,24,0.55);padding:5px 9px;">01 &middot; Experience the Source</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 20px 20px;background:linear-gradient(to top,rgba(20,18,15,0.95) 30%,rgba(20,18,15,0));">
+            <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;line-height:1.05;color:#F6F2E9;margin:0;">Access the source.</h3>
+            <p style="font-size:12.5px;line-height:1.45;color:#C9BEA6;margin:8px 0 14px;">Go beyond the showroom and trading desk to where the diamond journey begins.</p>
+            <span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:12px;padding:9px 16px;">Apply to Join the Delegation</span>
+          </div>
+        </div>
+
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+          <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" chip-top="true" ratio-label="4:5" subject="Sequence: extraction &rarr; trade &rarr; retail" orientation="Portrait 4:5" crop="Documentary frames + route line" lighting="Natural" composition="Restrained graphic" rights="Approved image" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+          <div style="position:absolute;top:16px;left:16px;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#F6F2E9;text-transform:uppercase;background:rgba(32,29,24,0.55);padding:5px 9px;">02 &middot; From Mine to Market</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 20px 20px;background:linear-gradient(to top,rgba(20,18,15,0.95) 30%,rgba(20,18,15,0));">
+            <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;line-height:1.05;color:#F6F2E9;margin:0;">See the full value chain.</h3>
+            <p style="font-size:12.5px;line-height:1.45;color:#C9BEA6;margin:8px 0 14px;">Connect extraction, provenance, trade, manufacturing, retail and trust.</p>
+            <span style="display:inline-block;border:1px solid #EDE7D9;color:#EDE7D9;font-weight:600;font-size:12px;padding:9px 16px;">Request Mission Information</span>
+          </div>
+        </div>
+
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+          <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" chip-top="true" ratio-label="4:5" subject="Expert-led field evidence, documents / maps" orientation="Portrait 4:5" crop="Medium, respectful agency" lighting="Captioned field footage" composition="Space for headline" rights="Consent required" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+          <div style="position:absolute;top:16px;left:16px;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#F6F2E9;text-transform:uppercase;background:rgba(32,29,24,0.55);padding:5px 9px;">03 &middot; Responsible Sourcing</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 20px 20px;background:linear-gradient(to top,rgba(20,18,15,0.95) 30%,rgba(20,18,15,0));">
+            <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:28px;line-height:1.05;color:#F6F2E9;margin:0;">Responsible sourcing in practice.</h3>
+            <p style="font-size:12.5px;line-height:1.45;color:#C9BEA6;margin:8px 0 14px;">Examine traceability, livelihoods and community questions in context.</p>
+            <span style="display:inline-block;border:1px solid #EDE7D9;color:#EDE7D9;font-weight:600;font-size:12px;padding:9px 16px;">Request Mission Information</span>
+          </div>
+        </div>
+
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+          <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" chip-top="true" ratio-label="4:5" subject="Portraits with names/roles, where consented" orientation="Portrait 4:5" crop="Chest-up, dignified" lighting="Soft directional" composition="No anonymous hardship" rights="Model release" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+          <div style="position:absolute;top:16px;left:16px;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#F6F2E9;text-transform:uppercase;background:rgba(32,29,24,0.55);padding:5px 9px;">04 &middot; The People</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 20px 20px;background:linear-gradient(to top,rgba(20,18,15,0.95) 30%,rgba(20,18,15,0));">
+            <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:29px;line-height:1.05;color:#F6F2E9;margin:0;">Meet the people at the source.</h3>
+            <p style="font-size:12.5px;line-height:1.45;color:#C9BEA6;margin:8px 0 14px;">Value chains are made of people with expertise, agency and livelihoods.</p>
+            <span style="display:inline-block;border:1px solid #EDE7D9;color:#EDE7D9;font-weight:600;font-size:12px;padding:9px 16px;">Learn More</span>
+          </div>
+        </div>
+
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+          <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" chip-top="true" ratio-label="4:5" subject="Structured meetings, note-taking, briefings" orientation="Portrait 4:5" crop="Working, minimal travel motifs" lighting="Interior available" composition="Peer discussion" rights="Attendee consent" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+          <div style="position:absolute;top:16px;left:16px;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#F6F2E9;text-transform:uppercase;background:rgba(32,29,24,0.55);padding:5px 9px;">05 &middot; A Working Delegation</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 20px 20px;background:linear-gradient(to top,rgba(20,18,15,0.95) 30%,rgba(20,18,15,0));">
+            <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:29px;line-height:1.05;color:#F6F2E9;margin:0;">Not a tour. A working delegation.</h3>
+            <p style="font-size:12.5px;line-height:1.45;color:#C9BEA6;margin:8px 0 14px;">Built for professional learning, access and contribution.</p>
+            <span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:12px;padding:9px 16px;">Apply to Join the Delegation</span>
+          </div>
+        </div>
+
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+          <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" chip-top="true" ratio-label="4:5" subject="Professional portrait grid, city labels + roles" orientation="Portrait 4:5" crop="Grid, no vanity titles" lighting="Consistent" composition="Selectivity-led" rights="Delegate permission" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+          <div style="position:absolute;top:16px;left:16px;font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#F6F2E9;text-transform:uppercase;background:rgba(32,29,24,0.55);padding:5px 9px;">06 &middot; Selected Delegation</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 20px 20px;background:linear-gradient(to top,rgba(20,18,15,0.95) 30%,rgba(20,18,15,0));">
+            <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;line-height:1.05;color:#F6F2E9;margin:0;">Join the delegation.</h3>
+            <p style="font-size:12.5px;line-height:1.45;color:#C9BEA6;margin:8px 0 14px;">Applications are reviewed to build a relevant international peer group.</p>
+            <span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:12px;padding:9px 16px;">Apply to Join the Delegation</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 08 PLATFORM EXAMPLES -->
+    <section data-screen-label="08 Platform examples" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">08</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Platform examples</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;align-items:start;">
+        <!-- META 1:1 -->
+        <div>
+          <div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-bottom:10px;">Meta static &middot; 1080&times;1080</div>
+          <div style="position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+            <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="1:1" subject="Delegates in field briefing, Sierra Leone" orientation="Square" crop="Medium-wide, people right" lighting="Natural documentary" composition="Headroom for lockup" rights="Approved image" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+            <div style="position:absolute;top:18px;left:18px;display:flex;align-items:center;gap:8px;background:rgba(32,29,24,0.6);padding:6px 10px;"><img src="assets/peace-diamond-logo.png" style="width:18px;height:auto;"><span style="font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#F6F2E9;text-transform:uppercase;">Peace Diamond Trade Mission</span></div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:26px 22px 20px;background:linear-gradient(to top,rgba(20,18,15,0.95) 35%,rgba(20,18,15,0));">
+              <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;line-height:1.03;color:#F6F2E9;margin:0;">Access the source.</h3>
+              <p style="font-size:13px;line-height:1.45;color:#C9BEA6;margin:9px 0 15px;">A selected working delegation to Sierra Leone. 11&ndash;16 October 2026.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:13px;padding:11px 18px;">Apply to Join the Delegation</span>
+                <span style="font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#8F846E;text-transform:uppercase;text-align:right;">Organised &amp; managed<br>by Empower Africa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- GOOGLE 1200x628 -->
+        <div>
+          <div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-bottom:10px;">Google image &middot; 1200&times;628</div>
+          <div style="position:relative;aspect-ratio:1200/628;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;display:flex;">
+            <div style="flex:1.15;position:relative;">
+              <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Left half" subject="Working round-table / site access" orientation="Landscape" crop="Medium" lighting="Available light" composition="Faces toward copy" rights="Consent required" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+            </div>
+            <div style="flex:1;background:#201D18;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;">
+              <div style="display:flex;align-items:center;gap:7px;"><img src="assets/peace-diamond-logo.png" style="width:17px;height:auto;"><span style="font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#C68F45;text-transform:uppercase;">Trade Mission 2026</span></div>
+              <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:21px;line-height:1.05;color:#F6F2E9;margin:9px 0 0;">A working delegation, not a tour.</h3>
+              <p style="font-size:11px;line-height:1.4;color:#C9BEA6;margin:7px 0 11px;">Source-level learning in Sierra Leone.</p>
+              <span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:11px;padding:8px 14px;align-self:flex-start;">Apply Now</span>
+              <span style="font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#8F846E;text-transform:uppercase;margin-top:11px;">Organised &amp; managed by Empower Africa</span>
+            </div>
+          </div>
+          <!-- YouTube thumb 16:9 -->
+          <div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin:20px 0 10px;">YouTube thumbnail &middot; 1280&times;720</div>
+          <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #C9BEA6;background:#201D18;">
+            <dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="16:9" subject="Establishing documentary frame, Kono" orientation="Landscape 16:9" crop="Wide" lighting="Natural" composition="Left third for text" rights="Cleared footage" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import>
+            <div style="position:absolute;left:0;top:0;bottom:0;width:72%;padding:20px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to right,rgba(20,18,15,0.95) 55%,rgba(20,18,15,0));">
+              <h3 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;line-height:1.04;color:#F6F2E9;margin:0;max-width:82%;">Where the diamond journey begins</h3>
+              <span style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#C68F45;text-transform:uppercase;margin-top:12px;">Peace Diamond &middot; Sierra Leone</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAROUSEL -->
+      <div style="margin-top:34px;">
+        <div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-bottom:12px;">Meta carousel &middot; 6 &times; 1080&times;1080 &middot; one idea per card</div>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;">
+          <div style="aspect-ratio:1/1;background:#201D18;padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #4A4438;">
+            <span style="font:600 10px 'IBM Plex Mono',monospace;color:#C68F45;">01</span>
+            <div><div style="font-family:'Newsreader',serif;font-size:19px;color:#F6F2E9;line-height:1.08;">Access the source</div><div style="font-size:10.5px;color:#9C927E;margin-top:6px;">Swipe &rarr;</div></div>
+          </div>
+          <div style="position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid #4A4438;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Card 2" subject="Mine-to-market" orientation="Square" crop="Documentary" lighting="Natural" composition="Card 2" rights="Approved" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import></div>
+          <div style="position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid #4A4438;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Card 3" subject="Responsible sourcing" orientation="Square" crop="Field evidence" lighting="Natural" composition="Card 3" rights="Consent" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import></div>
+          <div style="aspect-ratio:1/1;background:#EFE9DB;padding:16px;display:flex;flex-direction:column;justify-content:center;border:1px solid #C9BEA6;">
+            <div style="font-family:'Newsreader',serif;font-size:26px;color:#201D18;">$3,500</div>
+            <div style="font-size:10.5px;color:#6B6456;margin-top:8px;line-height:1.4;">Core mission fee. Flights arranged separately.</div>
+          </div>
+          <div style="position:relative;aspect-ratio:1/1;overflow:hidden;border:1px solid #4A4438;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="Card 5" subject="Selected delegation" orientation="Square" crop="Portrait grid" lighting="Consistent" composition="Card 5" rights="Permission" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import></div>
+          <div style="aspect-ratio:1/1;background:#201D18;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;border:1px solid #4A4438;text-align:center;">
+            <img src="assets/peace-diamond-logo.png" style="width:28px;height:auto;">
+            <span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:10px;padding:8px 12px;">Apply Now</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO STORYBOARD -->
+      <div style="margin-top:34px;">
+        <div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-bottom:12px;">Video storyboard &middot; 15&ndash;30s documentary &middot; 16:9</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;">
+          <div>
+            <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #C9BEA6;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="0:00" subject="Establishing: Kono landscape" orientation="16:9" crop="Wide" lighting="Dawn" composition="Frame 1" rights="Cleared" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import></div>
+            <div style="font:500 9px 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">00:00&ndash;00:04</div>
+            <div style="font-size:11.5px;color:#3B372F;line-height:1.4;margin-top:3px;">Open on place. Caption: &ldquo;Every diamond has an origin.&rdquo;</div>
+          </div>
+          <div>
+            <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #C9BEA6;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="0:04" subject="Working: field briefing" orientation="16:9" crop="Medium" lighting="Natural" composition="Frame 2" rights="Consent" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import></div>
+            <div style="font:500 9px 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">00:04&ndash;00:10</div>
+            <div style="font-size:11.5px;color:#3B372F;line-height:1.4;margin-top:3px;">Delegates observing, listening. Establish &ldquo;working&rdquo;.</div>
+          </div>
+          <div>
+            <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #C9BEA6;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="0:10" subject="People: consented portrait + role" orientation="16:9" crop="Chest-up" lighting="Soft" composition="Frame 3" rights="Release" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import></div>
+            <div style="font:500 9px 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">00:10&ndash;00:18</div>
+            <div style="font-size:11.5px;color:#3B372F;line-height:1.4;margin-top:3px;">Human context. Lower-third: name, role.</div>
+          </div>
+          <div>
+            <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #C9BEA6;"><dc-import name="ImagePlaceholder" show-labels="{{ showLabels }}" ratio-label="0:18" subject="Institutional / round-table" orientation="16:9" crop="Medium-wide" lighting="Interior" composition="Frame 4" rights="Approval" variant="compact" style="position:absolute;inset:0;" hint-size="100%,100%"></dc-import></div>
+            <div style="font:500 9px 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">00:18&ndash;00:24</div>
+            <div style="font-size:11.5px;color:#3B372F;line-height:1.4;margin-top:3px;">Credibility: stakeholder dialogue.</div>
+          </div>
+          <div>
+            <div style="aspect-ratio:16/9;background:#201D18;border:1px solid #4A4438;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;"><img src="assets/peace-diamond-logo.png" style="width:26px;height:auto;"><span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:9px;padding:6px 10px;">Apply to Join</span></div>
+            <div style="font:500 9px 'IBM Plex Mono',monospace;color:#9C6E2E;margin-top:7px;">00:24&ndash;00:30</div>
+            <div style="font-size:11.5px;color:#3B372F;line-height:1.4;margin-top:3px;">End frame. Logo, organiser line, single CTA.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- END FRAME -->
+      <div style="margin-top:34px;">
+        <div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-bottom:12px;">Video end frame &middot; 1920&times;1080</div>
+        <div style="position:relative;aspect-ratio:16/9;background:#201D18;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #C9BEA6;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(198,143,69,0.05) 0px,rgba(198,143,69,0.05) 1px,transparent 1px,transparent 30px);"></div>
+          <img src="assets/peace-diamond-logo.png" style="width:84px;height:auto;position:relative;">
+          <div style="font-family:'Newsreader',serif;font-size:34px;color:#F6F2E9;margin-top:20px;position:relative;">Peace Diamond Trade Mission</div>
+          <div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:#C68F45;text-transform:uppercase;margin-top:12px;position:relative;">Sierra Leone &middot; 11&ndash;16 October 2026</div>
+          <span style="display:inline-block;background:#C68F45;color:#201D18;font-weight:600;font-size:14px;padding:12px 26px;margin-top:24px;position:relative;">Apply to Join the Delegation</span>
+          <div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-top:26px;position:relative;">Organised and managed by Empower Africa</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 ASSET-PRODUCTION PLAN -->
+    <section data-screen-label="09 Asset-production plan" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #201D18;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#9C6E2E;">09</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Asset-production plan</h2>
+      </div>
+
+      <!-- three versions -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;">
+        <div style="border:1px solid #C9BEA6;padding:22px;background:#EFE9DB;"><div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;text-transform:uppercase;">Version 1</div><div style="font-weight:600;font-size:16px;margin-top:8px;">Editable template</div><div style="font-size:12.5px;color:#6B6456;line-height:1.5;margin-top:8px;">Live layout with editable copy, logo lockups and placeholder frames. Every element remains editable for approval and localisation.</div></div>
+        <div style="border:1px solid #C9BEA6;padding:22px;background:#EFE9DB;"><div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#9C6E2E;text-transform:uppercase;">Version 2</div><div style="font-weight:600;font-size:16px;margin-top:8px;">Placeholder preview</div><div style="font-size:12.5px;color:#6B6456;line-height:1.5;margin-top:8px;">Shows the labelled image brief inside each frame (subject, crop, rights). For internal review &mdash; this is the current &ldquo;Placeholder preview&rdquo; state.</div></div>
+        <div style="border:1px solid #C9BEA6;padding:22px;background:#201D18;"><div style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#C68F45;text-transform:uppercase;">Version 3</div><div style="font-weight:600;font-size:16px;margin-top:8px;color:#F6F2E9;">Clean image-ready</div><div style="font-size:12.5px;color:#C9BEA6;line-height:1.5;margin-top:8px;">Empty frames, labels removed automatically &mdash; ready for approved photography to drop straight in. Toggle &ldquo;Clean image-ready&rdquo; at the top.</div></div>
+      </div>
+
+      <!-- format matrix -->
+      <div style="margin-top:20px;border:1px solid #C9BEA6;">
+        <div style="display:grid;grid-template-columns:160px 1fr 1.4fr;background:#201D18;color:#EDE7D9;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;">
+          <div style="padding:12px 18px;border-right:1px solid #4A4438;">Size (px)</div>
+          <div style="padding:12px 18px;border-right:1px solid #4A4438;">Ratio</div>
+          <div style="padding:12px 18px;">Primary use</div>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr 1.4fr;font-size:13px;">
+          <div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;">1080&times;1080</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;color:#6B6456;">1:1</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;">Meta feed static &middot; carousel cards</div>
+          <div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;">1080&times;1350</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;color:#6B6456;">4:5</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;">Meta feed primary &middot; highest attention</div>
+          <div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;">1080&times;1920</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;color:#6B6456;">9:16</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;">Stories &middot; Reels &middot; Reels covers</div>
+          <div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;">1200&times;628</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;color:#6B6456;">1.91:1</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;">Google image &middot; link ads &middot; retargeting</div>
+          <div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;">1200&times;1200</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;color:#6B6456;">1:1</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;">Google Demand Gen square</div>
+          <div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;">960&times;1200</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;color:#6B6456;">4:5</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;">Google Demand Gen portrait</div>
+          <div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;font-family:'IBM Plex Mono',monospace;">1920&times;1080</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;border-right:1px solid #C9BEA6;color:#6B6456;">16:9</div><div style="padding:12px 18px;border-top:1px solid #D8CFBB;">YouTube &middot; video &middot; end frame &middot; thumbnails</div>
+        </div>
+      </div>
+
+      <!-- workflow -->
+      <div style="margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div style="border-top:2px solid #C68F45;padding-top:14px;"><div style="font:600 11px 'IBM Plex Mono',monospace;color:#9C6E2E;">STEP 1</div><div style="font-weight:600;font-size:14px;margin-top:6px;">Lock the system</div><div style="font-size:12px;color:#6B6456;line-height:1.45;margin-top:5px;">Approve type, colour (from brand kit), logo lockups and layouts before production.</div></div>
+        <div style="border-top:2px solid #C68F45;padding-top:14px;"><div style="font:600 11px 'IBM Plex Mono',monospace;color:#9C6E2E;">STEP 2</div><div style="font-weight:600;font-size:14px;margin-top:6px;">Build master per concept</div><div style="font-size:12px;color:#6B6456;line-height:1.45;margin-top:5px;">One 4:5 master per concept, then adapt to the seven sizes with safe zones.</div></div>
+        <div style="border-top:2px solid #C68F45;padding-top:14px;"><div style="font:600 11px 'IBM Plex Mono',monospace;color:#9C6E2E;">STEP 3</div><div style="font-weight:600;font-size:14px;margin-top:6px;">Brief the imagery</div><div style="font-size:12px;color:#6B6456;line-height:1.45;margin-top:5px;">Each placeholder is the photo/footage brief with rights + consent requirements.</div></div>
+        <div style="border-top:2px solid #C68F45;padding-top:14px;"><div style="font:600 11px 'IBM Plex Mono',monospace;color:#9C6E2E;">STEP 4</div><div style="font-weight:600;font-size:14px;margin-top:6px;">Swap &amp; ship clean</div><div style="font-size:12px;color:#6B6456;line-height:1.45;margin-top:5px;">Drop approved images, labels drop out, export the clean image-ready set.</div></div>
+      </div>
+    </section>
+
+    <!-- 10 UNCONFIRMED INFORMATION -->
+    <section data-screen-label="10 Unconfirmed information" style="margin-top:64px;">
+      <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #A8443A;padding-bottom:14px;">
+        <span style="font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#A8443A;">10</span>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;margin:0;letter-spacing:-0.01em;">Unconfirmed &mdash; must not appear in public-facing designs</h2>
+      </div>
+      <p style="font-size:13.5px;color:#6B6456;line-height:1.55;max-width:820px;margin:18px 0 0;">Hold these until the responsible owner signs off. Every item below is a launch blocker for any public asset &mdash; keep them out of live creative, or show them only with the &ldquo;pending approval&rdquo; qualifier in internal review.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;">
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Delegate capacity</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">Content says 15, consent says 20. Do not publish any numeric scarcity until one number is approved.</div></div>
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Application deadline</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">Not published. No &ldquo;apply by&rdquo; date in any asset until confirmed.</div></div>
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Deposit amount, deadline &amp; final-payment date</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">Referenced but incomplete. Omit figures and dates from public creative.</div></div>
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Cancellation / refund / force-majeure terms</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">Not finalised. Do not summarise terms in ads.</div></div>
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Day-by-day itinerary &amp; dates publication</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">11&ndash;16 Oct is an internal working fact; publish dates and schedule only after recorded approval.</div></div>
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Official mission contact &amp; SLA</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">No dedicated email/phone confirmed. Do not print contact details yet.</div></div>
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Inclusions / visa / insurance / health responsibilities</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">Exact terms need the acceptance packet. Avoid &ldquo;all-inclusive&rdquo; &mdash; use &ldquo;core mission fee&rdquo;.</div></div>
+        <div style="border:1px solid #C9BEA6;border-left:3px solid #A8443A;background:#EFE9DB;padding:16px 18px;"><div style="font-weight:600;font-size:14px;">Testimonials &amp; forecast figures</div><div style="font-size:12.5px;color:#6B6456;line-height:1.45;margin-top:5px;">Only verified, permissioned quotes &mdash; no placeholder testimonials. Forecast numbers are internal, never public.</div></div>
+      </div>
+      <div style="margin-top:16px;background:#201D18;color:#EDE7D9;padding:18px 22px;font-size:13px;line-height:1.55;">
+        <span style="color:#C68F45;font-weight:600;">Absolute exclusion &mdash;</span> no Rapaport or Ezi Rapaport name, logo, leadership line, endorsement or prior partner lock-up appears anywhere. Empower Africa is presented as the sole organiser, programme operator and campaign manager.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="margin-top:70px;border-top:1px solid #C9BEA6;padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="assets/peace-diamond-logo.png" style="width:30px;height:auto;"><div><div style="font-family:'Newsreader',serif;font-size:16px;">Peace Diamond Trade Mission</div><div style="font:500 9px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8F846E;text-transform:uppercase;margin-top:3px;">Organised and managed by Empower Africa</div></div></div>
+      <div style="font:400 11px 'IBM Plex Mono',monospace;color:#8F846E;text-align:right;line-height:1.6;">Campaign visual system v1 &middot; internal<br>Brand colour &amp; Empower Africa logo shown as placeholders &mdash; confirm from brand kit</div>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;imageMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Placeholder preview&quot;,&quot;Clean image-ready&quot;],&quot;default&quot;:&quot;Placeholder preview&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { mode: 'preview' };
+  renderVals() {
+    const mode = this.props.imageMode === 'Clean image-ready' ? 'clean' : this.state.mode;
+    const on = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'#C68F45',color:'#201D18'};
+    const off = {padding:'8px 16px',font:"600 11px/1 'IBM Plex Mono',monospace",letterSpacing:'.1em',textTransform:'uppercase',border:'none',cursor:'pointer',background:'transparent',color:'#9C927E'};
+    return {
+      showLabels: mode !== 'clean',
+      previewBtnStyle: mode !== 'clean' ? on : off,
+      cleanBtnStyle: mode === 'clean' ? on : off,
+      setPreview: () => this.setState({ mode: 'preview' }),
+      setClean: () => this.setState({ mode: 'clean' })
+    };
+  }
+}
+</script>
+</body>
+</html>
